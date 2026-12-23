@@ -35,7 +35,8 @@ jobs:
       - name: Install Python packages & verify RAQM
         run: |
           python -m pip install --upgrade pip
-          pip install pillow==13.0.0 numpy==2.5.3 scipy==1.18.1 opencv-python-headless==5.0.0.93
+          pip install pillow==13.0.0 numpy==2.5.3 scipy==1.18.1 opencv-python-headless==5.0.0.93 cairocffi==1.7.1
+          python -c "import cairocffi" || { sudo apt-get update -qq || true; sudo apt-get install -y -qq --no-install-recommends libcairo2; python -c "import cairocffi"; }
           python -c "from PIL import features; assert features.check('raqm'), 'RAQM missing!'"
 
       - name: Run Full Render

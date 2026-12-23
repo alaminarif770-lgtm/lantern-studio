@@ -73,7 +73,8 @@ jobs:
       - name: Install Python packages & verify RAQM
         run: |
           python -m pip install --upgrade pip
-          pip install pillow==13.0.0 numpy==2.5.3 scipy==1.18.1 opencv-python-headless==5.0.0.93
+          pip install pillow==13.0.0 numpy==2.5.3 scipy==1.18.1 opencv-python-headless==5.0.0.93 cairocffi==1.7.1
+          python -c "import cairocffi" || { sudo apt-get update -qq || true; sudo apt-get install -y -qq --no-install-recommends libcairo2; python -c "import cairocffi"; }
           python -c "from PIL import features; assert features.check('raqm')" || {
             echo "::warning::RAQM missing — installing libfribidi0 (apt, time-limited)"
             APT="sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o DPkg::Lock::Timeout=60"
@@ -251,7 +252,8 @@ jobs:
 
       - name: Install Python packages
         run: |
-          pip install pillow==13.0.0 numpy==2.5.3 scipy==1.18.1 opencv-python-headless==5.0.0.93
+          pip install pillow==13.0.0 numpy==2.5.3 scipy==1.18.1 opencv-python-headless==5.0.0.93 cairocffi==1.7.1
+          python -c "import cairocffi" || { sudo apt-get update -qq || true; sudo apt-get install -y -qq --no-install-recommends libcairo2; python -c "import cairocffi"; }
           python -c "from PIL import features; assert features.check('raqm')" || {
             echo "::warning::RAQM missing — installing libfribidi0 (apt, time-limited)"
             APT="sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o DPkg::Lock::Timeout=60"
@@ -362,7 +364,8 @@ jobs:
 
       - name: Install Python packages
         run: |
-          pip install pillow==13.0.0 numpy==2.5.3 scipy==1.18.1 opencv-python-headless==5.0.0.93
+          pip install pillow==13.0.0 numpy==2.5.3 scipy==1.18.1 opencv-python-headless==5.0.0.93 cairocffi==1.7.1
+          python -c "import cairocffi" || { sudo apt-get update -qq || true; sudo apt-get install -y -qq --no-install-recommends libcairo2; python -c "import cairocffi"; }
           python -c "from PIL import features; assert features.check('raqm')" || {
             echo "::warning::RAQM missing — installing libfribidi0 (apt, time-limited)"
             APT="sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o DPkg::Lock::Timeout=60"
@@ -445,7 +448,8 @@ jobs:
 
       - name: Install Python packages
         run: |
-          pip install pillow==13.0.0 numpy==2.5.3 scipy==1.18.1 opencv-python-headless==5.0.0.93
+          pip install pillow==13.0.0 numpy==2.5.3 scipy==1.18.1 opencv-python-headless==5.0.0.93 cairocffi==1.7.1
+          python -c "import cairocffi" || { sudo apt-get update -qq || true; sudo apt-get install -y -qq --no-install-recommends libcairo2; python -c "import cairocffi"; }
           python -c "from PIL import features; assert features.check('raqm')" || {
             echo "::warning::RAQM missing — installing libfribidi0 (apt, time-limited)"
             APT="sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o DPkg::Lock::Timeout=60"
