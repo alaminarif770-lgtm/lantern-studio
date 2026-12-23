@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#F4F5F9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>LANTERN STUDIO — PRO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('ls_theme')==='dark')document.documentElement.dataset.theme='dark'}catch(_){}</script>
+<style>
+:root{
+--primary:#7C5CFF;--primary-hover:#6A47F0;--primary-ring:rgba(124,92,255,.22);--gold:#E9BC74;
+--soft-red:rgba(124,92,255,.13);--soft-red-border:rgba(124,92,255,.32);
+--page-bg:#090A0F;--card-bg:#12141C;--subtle:#181B25;--muted-bg:#1F2330;
+--text:#ECEEF5;--muted:#99A1B6;--dim:#656D84;--border:rgba(255,255,255,.075);--border-strong:rgba(255,255,255,.17);
+--term-bg:#07080C;--term-head:#10121A;
+--success:#43D39E;--soft-green:rgba(67,211,158,.12);--soft-green-border:rgba(67,211,158,.3);
+--warning:#F2B84B;--soft-amber:rgba(242,184,75,.12);--soft-amber-border:rgba(242,184,75,.3);
+--info:#6CB6FF;--soft-blue:rgba(108,182,255,.12);--soft-blue-border:rgba(108,182,255,.3);
+--danger:#FF6B6B;--soft-danger:rgba(255,107,107,.12);--soft-danger-border:rgba(255,107,107,.32);
+--sans:'Plus Jakarta Sans','Hind Siliguri',-apple-system,BlinkMacSystemFont,sans-serif;
+--mono:'JetBrains Mono','Hind Siliguri',monospace;--console-size:11.5px;
+--shadow:0 1px 0 rgba(255,255,255,.035) inset,0 12px 32px -18px rgba(0,0,0,.8);
+--shadow-lg:0 24px 60px -16px rgba(0,0,0,.75);
+--ease:cubic-bezier(.22,1,.36,1);
+--chev:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2399A1B6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>");
+color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:var(--sans);-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden;width:100%}
+html{background:var(--page-bg)}
+body{color:var(--text);min-height:100dvh;padding:0 12px calc(82px + env(safe-area-inset-bottom));line-height:1.5;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 45% at 15% -5%,rgba(124,92,255,.16),transparent 70%),radial-gradient(55% 40% at 100% 0%,rgba(233,188,116,.08),transparent 70%),var(--page-bg)}
+.icon{width:17px;height:17px;flex-shrink:0;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icon-sm{width:14px;height:14px}.icon-lg{width:20px;height:20px}
+button,a{font-family:var(--sans);transition:transform .18s var(--ease),background-color .2s,border-color .2s,color .2s,opacity .2s,box-shadow .25s,filter .2s}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.app-shell{width:100%;max-width:1180px;margin:0 auto;display:flex;flex-direction:column}
+.desktop-nav{display:none;background:var(--card-bg);border:1px solid var(--border);border-radius:18px;padding:6px;gap:6px;box-shadow:var(--shadow)}
+.sidebar-brand,.sidebar-note{display:none}
+.dnav-btn{border:1px solid transparent;background:transparent;color:var(--muted);font-size:13px;font-weight:700;padding:11px 14px;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.dnav-btn:hover{color:var(--text);background:var(--subtle)}
+.dnav-btn.active{background:linear-gradient(90deg,var(--soft-red),transparent);color:var(--text);border-color:var(--soft-red-border)}
+
+.top-header{position:sticky;top:0;z-index:45;background:rgba(9,10,15,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--border);margin:0 -12px 12px;padding:11px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.brand-left{display:flex;align-items:center;gap:8px;min-width:0;flex-shrink:1}
+.btn-back-top{display:none;align-items:center;gap:4px;background:var(--muted-bg);border:0;color:var(--text);font-size:12px;font-weight:700;min-height:32px;padding:4px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.btn-back-top.show{display:inline-flex}
+.brand-gem{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:9px;background:var(--soft-red);box-shadow:0 0 22px -4px rgba(124,92,255,.6)}
+.brand-gem svg{width:19px;height:19px}
+.brand-title{font-size:13.5px;font-weight:800;letter-spacing:.02em;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.badge-tag{font-size:9.5px;font-weight:800;color:#1A1206;background:linear-gradient(135deg,#F6D79C,#D9A455);padding:1px 7px;border-radius:5px;letter-spacing:.06em}
+.header-chips{display:flex;align-items:center;gap:6px;justify-content:flex-end;flex-shrink:0}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.chip-ok{color:var(--success);background:var(--soft-green);border-color:var(--soft-green-border)}
+.chip-busy{color:var(--primary);background:var(--soft-red);border-color:var(--soft-red-border)}
+.chip-off{color:var(--danger);background:var(--soft-danger);border-color:var(--soft-danger-border)}
+.chip-check{color:var(--warning);background:var(--soft-amber);border-color:var(--soft-amber-border)}
+.chip-dot{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;flex-shrink:0}
+.chip-busy .chip-dot{animation:blink 1.1s ease-in-out infinite}
+.btn-gear{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--subtle);color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.btn-gear:hover{color:var(--text);border-color:var(--border-strong)}
+.btn-gear:active{transform:scale(.92)}
+.btn-gear .icon{width:16px;height:16px}
+.btn-gear.fill .icon{fill:currentColor;stroke:none}
+@media (max-width:660px){.btn-back-top.show ~ .brand-title,.btn-back-top.show + .brand-gem{display:none}}
+
+.bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:60;background:rgba(14,16,23,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--border);padding:6px 10px calc(6px + env(safe-area-inset-bottom));gap:6px}
+.bnav-btn{flex:1;min-height:48px;border:none;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700;border-radius:13px;cursor:pointer}
+.bnav-btn .icon{width:19px;height:19px}
+.bnav-btn.active{color:var(--primary);background:var(--soft-red)}
+.bnav-btn:active{transform:scale(.95)}
+
+.page-view{display:none}.page-view.active{display:block;animation:pageIn .35s var(--ease)}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:.3}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.studio-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.studio-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.panel,.monitor-panel{background:linear-gradient(180deg,#151823,var(--card-bg) 55%);border:1px solid var(--border);border-radius:20px;padding:15px;box-shadow:var(--shadow)}
+
+.subpage-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
+.subpage-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.page-hero{display:flex;align-items:center;gap:11px;min-width:0;width:100%}
+.ph-ico{width:40px;height:40px;border-radius:13px;background:var(--soft-red);color:var(--primary);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.section-title{font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.section-sub{font-size:11.5px;color:var(--muted);margin-top:1px}
+.count-badge{font-size:11px;font-weight:700;color:var(--primary);background:var(--soft-red);padding:1px 7px;border-radius:999px;margin-left:4px}
+.count-badge:empty{display:none}
+
+.bundle-box{border:1.5px dashed var(--border-strong);background:radial-gradient(120% 100% at 50% 0%,rgba(124,92,255,.09),transparent 65%),var(--subtle);border-radius:16px;padding:18px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;transition:border-color .25s,box-shadow .25s}
+.bundle-box.dragover{border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-ring)}
+.bundle-t{font-size:14.5px;font-weight:800}
+.bundle-s{font-size:11.5px;color:var(--muted)}
+.bundle-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:2px}
+.bundle-chips{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;max-width:100%;margin-top:2px}
+.bchip{font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--card-bg);border:1px solid var(--border);color:var(--muted);display:inline-flex;align-items:center;max-width:100%}
+.bchip-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:210px}
+.bchip.ok{color:var(--success);border-color:var(--soft-green-border);background:var(--soft-green);animation:pop .35s var(--ease)}
+.bchip.miss{color:var(--warning);border-color:var(--soft-amber-border);background:var(--soft-amber)}
+@keyframes pop{from{transform:scale(.8)}}
+.bundle-prog{display:none;margin-top:4px;font-size:11.5px;font-weight:700;color:var(--info)}
+.bundle-prog.show{display:block}
+
+.controls-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.ctrl{border:1px solid var(--border);border-radius:13px;padding:8px 10px;background:var(--subtle);min-width:0}
+.field-label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px}
+.custom-select,.custom-input{width:100%;min-height:36px;background-color:var(--card-bg);border:1px solid var(--border);color:var(--text);padding:5px 9px;border-radius:9px;font-size:12.5px;font-weight:600;outline:none}
+.custom-select{appearance:none;-webkit-appearance:none;background-image:var(--chev);background-repeat:no-repeat;background-position:right 7px center;background-size:13px;padding-right:24px;text-overflow:ellipsis}
+.custom-select:focus,.custom-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-ring)}
+
+.actions-row{display:flex;gap:8px;margin-top:6px}
+.btn-cta{min-height:48px;border-radius:14px;font-size:13.5px;font-weight:800;border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 10px;position:relative;overflow:hidden}
+.btn-cta:active:not(:disabled){transform:scale(.97)}
+.btn-start{flex:1.5;background:linear-gradient(135deg,#9479FF,#5B34D6);color:#fff;box-shadow:0 10px 26px -10px rgba(124,92,255,.9)}
+.btn-start:not(:disabled)::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);animation:sheen 4.5s var(--ease) infinite}
+@keyframes sheen{0%,65%{left:-60%}100%{left:140%}}
+.btn-start .icon{fill:currentColor;stroke:none;width:15px;height:15px}
+.btn-rerun{flex:1;background:var(--soft-blue);color:var(--info);border-color:var(--soft-blue-border)}
+.btn-stop{flex:.8;background:var(--muted-bg);color:var(--text)}
+.btn-stop .icon{fill:currentColor;stroke:none;width:13px;height:13px}
+.btn-cta:hover:not(:disabled),.btn-sm:hover:not(:disabled){filter:brightness(1.14)}
+.btn-cta:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
+
+.monitor-panel{position:relative;overflow:hidden}
+.monitor-panel.live{border-color:var(--soft-red-border);box-shadow:0 0 40px -16px rgba(124,92,255,.55),var(--shadow)}
+.monitor-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.status-badge{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:800;color:var(--success);min-width:0}
+.status-badge.running{color:var(--text)}
+.status-badge.failed{color:var(--danger)}
+.status-badge.idle{color:var(--muted)}
+.status-dot{width:12px;height:12px;border-radius:50%;background:var(--success);flex-shrink:0}
+.status-dot.running{background:var(--primary);animation:pulse-ring 1.6s infinite}
+.status-dot.failed{background:var(--danger)}
+.status-dot.idle{background:var(--dim)}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(124,92,255,.6)}70%{box-shadow:0 0 0 9px rgba(124,92,255,0)}100%{box-shadow:0 0 0 0 rgba(124,92,255,0)}}
+#metricPercent{font-weight:800;font-size:20px;color:var(--gold);font-variant-numeric:tabular-nums}
+.clock-row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:8px 0 10px}
+.big-clock{font-family:var(--mono);font-size:34px;font-weight:600;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.clock-label{font-size:10.5px;color:var(--dim);font-weight:700}
+.clock-note{font-size:11px;color:var(--muted);text-align:right;font-weight:600}
+.progress-track{background:var(--muted-bg);height:8px;border-radius:999px;overflow:hidden;margin-bottom:11px}
+.progress-bar{background:linear-gradient(90deg,#5B34D6,#7C5CFF 55%,#E9BC74);height:100%;width:0%;border-radius:999px;transition:width .7s var(--ease);position:relative;overflow:hidden}
+.live .progress-bar::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:flow 1.6s linear infinite}
+@keyframes flow{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.monitor-foot{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--muted);gap:8px;flex-wrap:wrap}
+.monitor-foot>div{display:flex;align-items:center;gap:5px;min-width:0;overflow-wrap:anywhere}
+.monitor-foot .icon{width:14px;height:14px;color:var(--dim)}
+
+.stages{margin-top:12px;border-top:1px solid var(--border);padding-top:6px}
+.stages:empty{display:none}
+.stage{border-bottom:1px solid var(--border)}.stage:last-child{border-bottom:0}
+.stage summary{list-style:none;display:flex;align-items:center;gap:10px;padding:9px 2px;cursor:pointer}
+.stage summary::-webkit-details-marker{display:none}
+.sdot{width:20px;height:20px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;background:var(--muted-bg);color:var(--dim)}
+.ok>summary .sdot,.step.ok .sdot{background:var(--soft-green);color:var(--success)}
+.fail>summary .sdot,.step.fail .sdot{background:var(--soft-danger);color:var(--danger)}
+.run>summary .sdot,.step.run .sdot{background:conic-gradient(var(--primary),transparent 75%);animation:spin .9s linear infinite;color:transparent}
+.sinfo{flex:1;min-width:0}
+.sname{font-size:13px;font-weight:700}
+.snow{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.stime{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.run>summary .stime{color:var(--gold)}
+.steps{padding:0 0 9px 30px}
+.step{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);padding:3px 0}
+.step .sdot{width:14px;height:14px;font-size:8.5px}
+.step span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
+.step.run{color:var(--text)}
+
+.engines{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:5px;padding:0 0 10px 30px}
+.engine{border:1px solid var(--border);background:var(--subtle);border-radius:9px;padding:4px 2px;text-align:center;font-size:10px;font-weight:800;color:var(--dim);text-decoration:none;font-variant-numeric:tabular-nums}
+.engine b{display:block;font-family:var(--mono);font-size:10px;font-weight:500}
+.engine.run{color:var(--primary);border-color:var(--soft-red-border);background:var(--soft-red);animation:breathe 1.8s ease-in-out infinite}
+.engine.ok{color:var(--success);border-color:var(--soft-green-border);background:var(--soft-green)}
+.engine.fail{color:var(--danger);border-color:var(--soft-danger-border);background:var(--soft-danger)}
+@keyframes breathe{50%{box-shadow:0 0 14px -3px rgba(124,92,255,.7)}}
+
+.terminal-box{background:var(--term-bg);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.terminal-box.fullscreen{position:fixed;inset:10px;z-index:950;display:flex;flex-direction:column}
+.terminal-topbar{background:var(--term-head);border-bottom:1px solid var(--border);padding:9px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.term-title{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.14em}
+.term-title .icon{width:15px;height:15px;color:var(--gold)}
+.term-filters,.term-tools{display:flex;gap:4px;flex-wrap:wrap}
+.term-flt-btn{border:0;background:rgba(255,255,255,.06);color:var(--muted);font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;cursor:pointer}
+.term-flt-btn.active{background:var(--primary);color:#fff}
+.btn-term{background:rgba(255,255,255,.06);border:0;color:#C5CBDB;font-size:10.5px;font-weight:600;padding:4px 9px;border-radius:7px;cursor:pointer}
+.btn-term:hover{background:rgba(255,255,255,.13)}
+.terminal-viewport{height:250px;overflow-y:auto;padding:10px 12px;font-family:var(--mono);font-size:var(--console-size);line-height:1.6;scrollbar-width:thin;scrollbar-color:var(--muted-bg) transparent}
+.terminal-viewport *{font-family:var(--mono)}
+.terminal-box.fullscreen .terminal-viewport{flex:1;height:auto}
+.terminal-backdrop{display:none;position:fixed;inset:0;background:rgba(2,3,6,.82);z-index:940}
+.terminal-backdrop.show{display:block}
+.log-line{margin-bottom:3px;word-break:break-word;display:flex;gap:8px;align-items:baseline;animation:logIn .3s var(--ease)}
+.terminal-viewport.still .log-line{animation:none}
+@keyframes logIn{from{opacity:0;transform:translateX(-6px)}}
+.log-ts{color:var(--dim);font-size:.86em;flex-shrink:0}
+.log-msg{flex:1;min-width:0}
+.log-dur{color:var(--gold);font-size:.9em;white-space:nowrap}
+.log-success{color:var(--success)}.log-warning{color:var(--warning)}.log-danger{color:var(--danger)}.log-info{color:#C5CBDB}
+.term-now{display:none;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid var(--border);background:var(--term-head);font-size:11.5px;font-weight:600}
+.term-now.show{display:flex}
+.term-now .pulse{width:8px;height:8px;border-radius:50%;background:var(--primary);animation:pulse-ring 1.6s infinite;flex-shrink:0}
+.term-now .txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.term-now .stime{color:var(--gold)}
+
+.btn-sm{font-size:12px;font-weight:700;min-height:34px;padding:5px 13px;border-radius:999px;border:1px solid var(--border);background:var(--muted-bg);color:var(--text);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.btn-sm:active:not(:disabled){transform:scale(.96)}
+.btn-sm .icon{width:13.5px;height:13.5px}
+.btn-sm:disabled{opacity:.45;cursor:not-allowed}
+.btn-sm-primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn-sm-warn{background:var(--soft-amber);border-color:var(--soft-amber-border);color:var(--warning)}
+.btn-sm-danger{color:var(--danger);border-color:var(--soft-danger-border);background:var(--soft-danger)}
+.btn-sm-success{background:var(--soft-green);border-color:var(--soft-green-border);color:var(--success)}
+.btn-icon{width:34px;min-height:34px;height:34px;padding:0;border-radius:10px}
+
+.filter-pills{display:flex;gap:4px;margin-bottom:12px;overflow-x:auto;background:var(--card-bg);border:1px solid var(--border);padding:3px;border-radius:999px;width:fit-content;max-width:100%}
+.filter-pill{border:0;background:transparent;color:var(--muted);font-size:11.5px;font-weight:700;padding:6px 13px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.filter-pill.active{background:var(--soft-red);color:var(--primary)}
+
+.cards-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:11px}
+.item-card{border:1px solid var(--border);border-radius:18px;padding:14px;background:var(--card-bg);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;min-width:0;animation:pageIn .4s var(--ease) both;transition:transform .25s var(--ease),border-color .25s}
+.item-card:hover{border-color:var(--border-strong);transform:translateY(-2px)}
+.item-card.rendering{border-color:var(--soft-blue-border);background:linear-gradient(180deg,var(--soft-blue),transparent 70%),var(--card-bg)}
+.item-head{display:flex;gap:10px;align-items:flex-start}
+.item-ico{width:38px;height:38px;border-radius:12px;background:var(--soft-red);color:var(--primary);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.item-ico.blue{background:var(--soft-blue);color:var(--info)}
+.item-ico.green{background:var(--soft-green);color:var(--success)}
+.item-ico.amber{background:var(--soft-amber);color:var(--warning)}
+.item-main{flex:1;min-width:0}
+.item-title{font-size:14px;font-weight:800;overflow-wrap:anywhere;line-height:1.35}
+.item-sub{font-size:11.5px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+.stat-row{display:flex;gap:5px;flex-wrap:wrap}
+.stat{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:8px;background:var(--muted-bg);color:var(--muted);overflow-wrap:anywhere}
+.stat .icon{width:12px;height:12px}
+.stat.ok{background:var(--soft-green);color:var(--success)}
+.stat.fail{background:var(--soft-danger);color:var(--danger)}
+.stat.warn{background:var(--soft-amber);color:var(--warning)}
+.stat.info{background:var(--soft-blue);color:var(--info)}
+.item-btns{display:flex;gap:6px;flex-wrap:wrap;padding-top:2px;align-items:center}
+.item-btns .btn-sm{flex:1 1 auto}
+.item-btns .btn-icon{flex:0 0 36px}
+.st-badge{font-size:10px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap;flex-shrink:0}
+.st-ok{background:var(--soft-green);color:var(--success)}
+.st-stop{background:var(--muted-bg);color:var(--muted)}
+.st-run{background:var(--soft-blue);color:var(--info)}
+.st-fail{background:var(--soft-danger);color:var(--danger)}
+.st-warn{background:var(--soft-amber);color:var(--warning)}
+
+.meta-cp{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--subtle);border:1px solid var(--border);border-radius:11px;padding:8px 10px;margin-top:6px;font-size:12.5px}
+.meta-cp span{overflow-wrap:anywhere;flex:1;min-width:0}
+
+.empty-state{grid-column:1/-1;text-align:center;padding:36px 16px;color:var(--muted);border:1px dashed var(--border-strong);border-radius:18px;background:var(--card-bg);font-size:13px;font-weight:600}
+.empty-state .icon{width:32px;height:32px;color:var(--dim);margin-bottom:8px;display:block;margin-inline:auto}
+.empty-state small{display:block;font-weight:500;font-size:11.5px;margin-top:3px;color:var(--dim)}
+.spinner{width:24px;height:24px;border-radius:50%;border:2.5px solid var(--border-strong);border-top-color:var(--primary);animation:spin .8s linear infinite;margin:0 auto 10px}
+
+.toast-shelf{position:fixed;top:12px;right:12px;z-index:9999;display:flex;flex-direction:column;gap:8px;max-width:calc(100vw - 24px);width:310px;pointer-events:none}
+.toast-item{pointer-events:auto;background:var(--subtle);border-radius:13px;padding:11px 13px;box-shadow:var(--shadow-lg);border:1px solid var(--border-strong);border-left:3.5px solid var(--primary);font-size:12px;font-weight:600;animation:toastIn .35s var(--ease)}
+@keyframes toastIn{from{opacity:0;transform:translateX(24px)}}
+.toast-item.success{border-left-color:var(--success)}.toast-item.error{border-left-color:var(--danger)}.toast-item.warning{border-left-color:var(--warning)}
+
+.modal-veil{position:fixed;inset:0;background:rgba(3,4,8,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:1000;display:flex;align-items:center;justify-content:center;padding:12px;opacity:0;pointer-events:none;visibility:hidden;transition:opacity .25s,visibility .25s}
+.modal-veil.open{opacity:1;pointer-events:auto;visibility:visible}
+.modal-card{background:var(--card-bg);border:1px solid var(--border-strong);width:100%;max-width:480px;border-radius:22px;padding:18px;max-height:88dvh;overflow-y:auto;box-shadow:var(--shadow-lg);transform:translateY(14px) scale(.96);transition:transform .3s var(--ease)}
+.modal-veil.open .modal-card{transform:none}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+.modal-title{font-size:15px;font-weight:800}
+.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn-modal{min-height:40px;padding:6px 18px;font-size:12.5px;font-weight:700;border-radius:999px;border:none;cursor:pointer}
+.btn-modal-cancel{background:var(--muted-bg);color:var(--text)}
+.btn-modal-primary{background:var(--primary);color:#fff}
+.btn-modal-danger{background:#D9304A;color:#fff}
+.meta-box{background:var(--subtle);border:1px solid var(--border);border-radius:12px;padding:10px;font-size:12px;color:var(--text)}
+.meta-row{display:flex;justify-content:space-between;margin-bottom:5px;gap:8px;overflow-wrap:anywhere}
+.meta-row:last-child{margin-bottom:0}
+
+@media (min-width:661px){
+body{padding:18px 18px 30px}
+.bottom-nav{display:none}
+.desktop-nav{display:flex;flex-wrap:wrap;margin-bottom:12px}
+.top-header{top:12px;margin:0 0 14px;border:1px solid var(--border);border-radius:18px;padding:10px 14px;box-shadow:var(--shadow)}
+.cards-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+@media (min-width:980px){
+.app-shell{flex-direction:row;align-items:flex-start;gap:18px}
+.desktop-nav{width:220px;flex-shrink:0;position:sticky;top:18px;flex-direction:column;padding:14px;border-radius:20px;margin:0}
+.sidebar-brand{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:6px;border-bottom:1px solid var(--border)}
+.sidebar-note{display:block;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:11px;color:var(--muted)}
+.dnav-btn{width:100%;justify-content:flex-start}
+.studio-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:start;gap:14px}
+.terminal-viewport{height:300px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.engine.run{color:var(--gold);border-color:rgba(233,188,116,.42);background:rgba(233,188,116,.12)}
+@keyframes breathe{50%{box-shadow:0 0 14px -3px rgba(233,188,116,.7)}}
+.terminal-viewport .log-msg{font-family:var(--sans);font-size:1.07em}
+.item-card{animation:none}
+@media (max-width:430px){.controls-grid{grid-template-columns:minmax(0,1fr)}.btn-cta{font-size:13px}}
+:root[data-theme="light"]{
+--primary:#6A3DE8;--primary-hover:#5529C9;--primary-ring:rgba(106,61,232,.16);--gold:#9A6512;
+--soft-red:#F1EDFE;--soft-red-border:#D9CFFC;
+--page-bg:#F4F5F9;--card-bg:#FFFFFF;--subtle:#F6F7FB;--muted-bg:#ECEEF4;
+--text:#131722;--muted:#5A6479;--dim:#8B94A8;--border:rgba(15,23,42,.09);--border-strong:rgba(15,23,42,.18);
+--term-bg:#FFFFFF;--term-head:#F6F7FB;
+--success:#127A42;--soft-green:#E9FAF0;--soft-green-border:#B5E8CA;
+--warning:#98500A;--soft-amber:#FFF8E6;--soft-amber-border:#F6DC92;
+--info:#0A63A8;--soft-blue:#EDF7FF;--soft-blue-border:#B8DEFA;
+--danger:#C81E1E;--soft-danger:#FEF0F0;--soft-danger-border:#F8C4C4;
+--shadow:0 2px 12px rgba(15,23,42,.05);--shadow-lg:0 20px 48px -16px rgba(15,23,42,.24);
+color-scheme:light;
+}
+[data-theme="light"] .panel,[data-theme="light"] .monitor-panel{background:var(--card-bg)}
+[data-theme="light"] .top-header{background:rgba(255,255,255,.9)}
+[data-theme="light"] .bottom-nav{background:rgba(255,255,255,.95)}
+[data-theme="light"] .btn-term,[data-theme="light"] .term-flt-btn:not(.active){background:var(--muted-bg);color:var(--text)}
+[data-theme="light"] .log-info{color:#333C50}
+[data-theme="light"] .engine.run{background:var(--soft-amber);border-color:var(--soft-amber-border)}
+[data-theme="light"] .terminal-backdrop,[data-theme="light"] .modal-veil{background:rgba(15,23,42,.5)}
+@media (max-width:430px){.brand-title .badge-tag{display:none}.btn-gear{width:31px;height:31px}.header-chips{gap:5px}.brand-title{font-size:12.5px}.chip{padding:4px 8px}}
+@media (max-width:350px){#connText{display:none}.chip{gap:0;padding:7px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" fill-rule="evenodd"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3l14 9-14 9z"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.5"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+<symbol id="i-term" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8zM7 7h.01"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM22 9l-6 6M16 9l6 6"/></symbol>
+</svg>
+
+<div class="app-shell">
+  <aside class="desktop-nav">
+    <div class="sidebar-brand">
+      <div style="width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#9479FF,#5B34D6);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;">⚡</div>
+      <div><div style="font-size:13.5px;font-weight:800;">LANTERN STUDIO</div><div style="font-size:11px;color:var(--muted);">20x GitHub Cloud</div></div>
+    </div>
+    <button class="dnav-btn active" id="dnavStudio" onclick="navigateTo('studio')">▶ Studio</button>
+    <button class="dnav-btn" id="dnavVideos" onclick="navigateTo('videos')">🎬 Videos</button>
+    <button class="dnav-btn" id="dnavMeta" onclick="navigateTo('meta')">🏷️ Metadata</button>
+    <button class="dnav-btn" id="dnavHistory" onclick="navigateTo('history')">🕒 History</button>
+    <div class="sidebar-note">1-Min Preview &bull; 20x Parallel Engines &bull; Auto Release</div>
+  </aside>
+
+  <div style="flex:1;min-width:0;">
+    <header class="top-header">
+      <div class="brand-left">
+        <button class="btn-back-top" id="btnTopBack" onclick="goBack()">◀ Back</button>
+        <span class="brand-gem" id="brandGem"><svg viewBox="0 0 32 32"><path d="M7 4.5v23a1.5 1.5 0 0 0 2.3 1.3l19-11.5a1.5 1.5 0 0 0 0-2.6L9.3 3.2A1.5 1.5 0 0 0 7 4.5z" fill="#7C5CFF"/><path d="M14 11.5v9l7.5-4.5z" fill="#fff"/></svg></span>
+        <div class="brand-title">LANTERN STUDIO <span class="badge-tag">PRO</span></div>
+      </div>
+      <div class="header-chips">
+        <div class="chip chip-check" id="connChip"><span class="chip-dot"></span><span id="connText">Setup</span></div>
+        <button class="btn-gear" id="btnTheme" type="button" aria-label="Theme" onclick="toggleTheme()"></button>
+        <button class="btn-gear" id="btnSound" type="button" aria-label="Sound" onclick="toggleSound()"></button>
+        <button class="btn-gear fill" type="button" aria-label="Settings" onclick="openSettingsModal()"><svg class="icon"><use href="#i-gear"/></svg></button>
+      </div>
+    </header>
+
+    <main class="card-main">
+      <!-- PAGE 1: STUDIO -->
+      <section class="page-view active" id="pageStudio">
+        <div class="studio-grid">
+          <div class="studio-col">
+            <div class="panel">
+              <div class="bundle-box" id="bundleDropzone">
+                <div class="bundle-t">Quick Bundle Upload</div>
+                <div class="bundle-s">episode.zip, voice.mp3, story.srt ও ফন্ট একসাথে সিলেক্ট করুন</div>
+                <div class="bundle-actions">
+                  <button type="button" class="btn-sm btn-sm-primary" onclick="triggerBundlePicker()"><svg class="icon"><use href="#i-folder"/></svg>Select Files</button>
+                  <button type="button" class="btn-sm" onclick="clearBundleFiles()"><svg class="icon"><use href="#i-refresh"/></svg>Reset</button>
+                </div>
+                <div class="bundle-chips" id="bundleChips">
+                  <span class="bchip"><span class="bchip-txt">episode.zip</span></span>
+                  <span class="bchip"><span class="bchip-txt">Audio</span></span>
+                  <span class="bchip"><span class="bchip-txt">SRT</span></span>
+                  <span class="bchip"><span class="bchip-txt">Font (Opt)</span></span>
+                </div>
+                <div class="bundle-prog" id="bundleProgressLabel"></div>
+              </div>
+
+              <div class="controls-grid">
+                <div class="ctrl">
+                  <label class="field-label" for="selMode">Render Mode</label>
+                  <select class="custom-select" id="selMode">
+                    <option value="full">Auto 20x Full (Long)</option>
+                    <option value="preview">1-Min Fast Preview Only</option>
+                  </select>
+                </div>
+                <div class="ctrl">
+                  <label class="field-label" for="selClean">Old Inputs</label>
+                  <select class="custom-select" id="selClean">
+                    <option value="yes">Clean &amp; Replace (Safe)</option>
+                    <option value="no">Keep Existing</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="actions-row">
+                <button class="btn-cta btn-start" id="btnStart" onclick="requestStart()"><svg class="icon"><use href="#i-play"/></svg>Start</button>
+                <button class="btn-cta btn-rerun" id="btnRunPrev" onclick="requestDispatchFull()">⚡ Re-Run Full</button>
+                <button class="btn-cta btn-stop" id="btnStop" onclick="requestCancelRun()" disabled><svg class="icon"><use href="#i-stop"/></svg>Stop</button>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="studio-col">
+            <div class="monitor-panel">
+              <div class="monitor-head">
+                <div class="status-badge idle" id="statusBadge"><span class="status-dot idle" id="statusDot"></span><span id="statusLabel">System Ready</span></div>
+                <div id="metricPercent">0%</div>
+              </div>
+              <div class="clock-row">
+                <div><div class="big-clock" id="bigClock">00:00</div><div class="clock-label" id="clockLabel">সময়</div></div>
+                <div class="clock-note" id="clockNote"></div>
+              </div>
+              <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+              <div class="monitor-foot">
+                <div><svg class="icon"><use href="#i-clock"/></svg><span id="projectTitleLabel">No active run</span></div>
+                <div style="flex-shrink:0"><svg class="icon"><use href="#i-list"/></svg><span id="sceneTrackerLabel">Idle</span></div>
+              </div>
+              <div class="stages" id="stageList"></div>
+            </div>
+
+            <div class="terminal-backdrop" id="terminalBackdrop" onclick="toggleConsoleFullscreen(false)"></div>
+            <div class="terminal-box" id="terminalBox">
+              <div class="terminal-topbar">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                  <span class="term-title"><svg class="icon"><use href="#i-term"/></svg>CONSOLE</span>
+                  <div class="term-filters">
+                    <button class="term-flt-btn active" id="fltAll" onclick="setConsoleFilter('all')">All</button>
+                    <button class="term-flt-btn" id="fltFail" onclick="setConsoleFilter('fail')">Fail</button>
+                    <button class="term-flt-btn" id="fltOk" onclick="setConsoleFilter('ok')">OK</button>
+                  </div>
+                </div>
+                <div class="term-tools">
+                  <button class="btn-term" onclick="zoomConsole(-1)">A-</button>
+                  <button class="btn-term" onclick="zoomConsole(1)">A+</button>
+                  <button class="btn-term" onclick="copyConsoleLogs()">Copy</button>
+                  <button class="btn-term" onclick="clearConsoleLogs()">Clear</button>
+                  <button class="btn-term" id="btnConsoleExpand" onclick="toggleConsoleFullscreen()">Full</button>
+                </div>
+              </div>
+              <div class="terminal-viewport" id="terminalConsole">
+                <div class="log-line log-info"><span class="log-ts">[--:--:--]</span><span>System ready. Select files and press Start.</span></div>
+              </div>
+              <div class="term-now" id="termNow"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE: YOUTUBE METADATA -->
+      <section class="page-view" id="pageMeta">
+        <div class="subpage-bar">
+          <div class="subpage-left">
+            <div class="page-hero"><div class="ph-ico"><svg class="icon icon-lg"><use href="#i-tag"/></svg></div>
+              <div><div class="section-title">YouTube Metadata <span class="count-badge" id="metaBadge"></span></div><div class="section-sub">সব ভিডিওর টাইটেল, ডেসক্রিপশন ও ট্যাগ — ভিডিও ডিলিট না করা পর্যন্ত থাকবে</div></div></div>
+          </div>
+          <span class="badge-tag" id="metaSlugTag" style="display:none"></span>
+        </div>
+        <div class="empty-state" id="metaEmpty"><svg class="icon"><use href="#i-tag"/></svg>এখনো কোনো মেটাডেটা নেই।<small>meta.json সহ episode.zip সিলেক্ট বা আপলোড করলে এখানে দেখা যাবে</small></div>
+        <div class="panel" id="metaCard" style="display:none"><div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:8px">CURRENT episode.zip</div><div id="metaContent"></div></div>
+        <div class="cards-grid" id="metaList" style="margin-top:12px"></div>
+      </section>
+
+      <!-- PAGE: SINGLE VIDEO METADATA (full screen) -->
+      <section class="page-view" id="pageMetaview">
+        <div class="subpage-bar">
+          <div class="subpage-left">
+            <div class="page-hero"><div class="ph-ico"><svg class="icon icon-lg"><use href="#i-tag"/></svg></div>
+              <div><div class="section-title" id="mvTitle">Metadata</div><div class="section-sub" id="mvSub"></div></div></div>
+          </div>
+        </div>
+        <div class="panel" id="mvBody"></div>
+      </section>
+
+      <!-- PAGE 2: VIDEOS -->
+      <section class="page-view" id="pageVideos">
+        <div class="subpage-bar">
+          <div class="subpage-left">
+            <div class="page-hero"><div class="ph-ico"><svg class="icon icon-lg"><use href="#i-video"/></svg></div>
+              <div><div class="section-title">Videos <span class="count-badge" id="videosBadge"></span></div><div class="section-sub">Watch, download or delete rendered outputs</div></div></div>
+          </div>
+          <button class="btn-sm" onclick="loadReleases()"><svg class="icon"><use href="#i-refresh"/></svg>Refresh</button>
+        </div>
+        <div class="cards-grid" id="videosList"></div>
+      </section>
+
+      <!-- PAGE 3: HISTORY -->
+      <section class="page-view" id="pageHistory">
+        <div class="subpage-bar">
+          <div class="subpage-left">
+            <div class="page-hero"><div class="ph-ico"><svg class="icon icon-lg"><use href="#i-history"/></svg></div>
+              <div><div class="section-title">Runs History <span class="count-badge" id="historyBadge"></span></div><div class="section-sub">Live jobs, re-run, logs &amp; delete</div></div></div>
+          </div>
+          <button class="btn-sm" onclick="loadHistory()"><svg class="icon"><use href="#i-refresh"/></svg>Refresh</button>
+        </div>
+        <div class="filter-pills">
+          <button class="filter-pill active" id="hFltAll" onclick="setHistoryFilter('all')">All</button>
+          <button class="filter-pill" id="hFltRunning" onclick="setHistoryFilter('running')">Running</button>
+          <button class="filter-pill" id="hFltSuccess" onclick="setHistoryFilter('success')">Completed</button>
+          <button class="filter-pill" id="hFltFailed" onclick="setHistoryFilter('failed')">Failed</button>
+        </div>
+        <div class="cards-grid" id="historyList"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <button class="bnav-btn active" id="bnavStudio" onclick="navigateTo('studio')"><svg class="icon"><use href="#i-play"/></svg><span>Studio</span></button>
+  <button class="bnav-btn" id="bnavVideos" onclick="navigateTo('videos')"><svg class="icon"><use href="#i-video"/></svg><span>Videos</span></button>
+  <button class="bnav-btn" id="bnavMeta" onclick="navigateTo('meta')"><svg class="icon"><use href="#i-tag"/></svg><span>Metadata</span></button>
+  <button class="bnav-btn" id="bnavHistory" onclick="navigateTo('history')"><svg class="icon"><use href="#i-history"/></svg><span>History</span></button>
+</nav>
+
+<div class="toast-shelf" id="toastShelf"></div>
+
+<div class="modal-veil" id="modalVeil" onclick="if(event.target===this) closeModal()">
+  <div class="modal-card">
+    <div class="modal-head"><div class="modal-title" id="modalTitle">Confirm</div><button class="btn-sm btn-icon" onclick="closeModal()"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <div id="modalBody" style="font-size:13px;color:var(--muted)"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<input type="file" id="bundleFileInput" multiple accept=".zip,.mp3,.wav,.m4a,.ogg,.aac,.srt,.json,.ttf,.otf,.txt,audio/*" style="display:none" onchange="onBundleInput(event)">
+
+<script>
+const $=id=>document.getElementById(id);
+const picked={zip:null,audio:null,srt:null,json:null,font:null};
+let currentPage='studio', allRuns=[], allReleases=[], historyFilter='all', consoleFilter='all';
+let activeRunId=null, lastSnapshot='', logs=[], clearedCount=0, pollTimer=null;
+let consoleFontSize=parseFloat(localStorage.getItem('consoleFontSize')||'11.5');
+document.documentElement.style.setProperty('--console-size',consoleFontSize+'px');
+
+function escapeHtml(t){ if(t==null)return ''; const d=document.createElement('div'); d.textContent=String(t); return d.innerHTML; }
+function ico(n,c=''){ return `<svg class="icon ${c}"><use href="#i-${n}"/></svg>`; }
+function fmtMB(b){ return (b/(1024*1024)).toFixed(1)+' MB'; }
+function fmtTime(iso){
+  if(!iso)return '--:--:--';
+  try{ return new Date(iso).toLocaleTimeString('en-US',{timeZone:'Asia/Dhaka',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}); }
+  catch(_){ return iso; }
+}
+function fmtDT(iso){
+  if(!iso)return '-';
+  try{ return new Date(iso).toLocaleString('en-US',{timeZone:'Asia/Dhaka',month:'short',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:true}); }
+  catch(_){ return iso; }
+}
+function showToast(msg,type='info'){
+  const el=document.createElement('div'); el.className=`toast-item ${type}`; el.textContent=msg;
+  $('toastShelf').appendChild(el); setTimeout(()=>el.remove(),3500);
+}
+function openModal({title,bodyHtml,confirmText,confirmClass='btn-modal-primary',hideCancel=false,onConfirm}){
+  $('modalTitle').innerText=title; $('modalBody').innerHTML=bodyHtml;
+  const foot=$('modalFoot'); foot.innerHTML='';
+  if(!hideCancel){ const c=document.createElement('button'); c.className='btn-modal btn-modal-cancel'; c.innerText='Cancel'; c.onclick=closeModal; foot.appendChild(c); }
+  if(confirmText){ const o=document.createElement('button'); o.className=`btn-modal ${confirmClass}`; o.innerText=confirmText; o.onclick=()=>onConfirm&&onConfirm(); foot.appendChild(o); }
+  $('modalVeil').classList.add('open');
+}
+function closeModal(){
+  $('modalVeil').classList.remove('open');
+  $('modalBody').querySelectorAll('video').forEach(v=>{ savePos(v); v.pause(); v.removeAttribute('src'); v.load(); v.remove(); });
+}
+
+function getCfg(){
+  const host=location.hostname, parts=location.pathname.split('/').filter(Boolean);
+  const defO=host.endsWith('.github.io')?host.split('.')[0]:'';
+  const defR=host.endsWith('.github.io')?(parts[0]||''):'';
+  return {
+    owner: localStorage.getItem('ls_owner')||defO,
+    repo:  localStorage.getItem('ls_repo')||defR,
+    token: localStorage.getItem('ls_token')||''
+  };
+}
+function mustCfg(){
+  const c=getCfg();
+  if(!c.owner||!c.repo||!c.token) throw new Error('আগে ওপরের ⚙️ Settings-এ GitHub Token দিন।');
+  return {...c, base:`https://api.github.com/repos/${c.owner}/${c.repo}`};
+}
+async function gh(url,opt={}){
+  const {token}=mustCfg();
+  const res=await fetch(url,{...opt,headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json',...(opt.headers||{})}});
+  if(!res.ok){ const txt=await res.text(); throw new Error(`GitHub ${res.status}: ${txt.slice(0,150)}`); }
+  return res.status===204?null:res.json();
+}
+
+function openSettingsModal(){
+  const c=getCfg();
+  openModal({
+    title:'GitHub Studio Settings',
+    bodyHtml:`
+      <label class="field-label">GitHub Username</label>
+      <input class="custom-input" id="inpOwner" value="${escapeHtml(c.owner)}" style="margin-bottom:8px">
+      <label class="field-label">Repository Name</label>
+      <input class="custom-input" id="inpRepo" value="${escapeHtml(c.repo)}" style="margin-bottom:8px">
+      <label class="field-label">Fine-grained Token (Contents + Actions Read/Write)</label>
+      <input class="custom-input" id="inpToken" type="password" value="${escapeHtml(c.token)}" placeholder="github_pat_...">
+      <div style="font-size:11px;color:var(--muted);margin-top:6px">নিরাপত্তা: টোকেন শুধু আপনার ফোনের ব্রাউজারেই সেভ থাকে।</div>`,
+    confirmText:'Save & Connect',
+    onConfirm:()=>{
+      localStorage.setItem('ls_owner',$('inpOwner').value.trim());
+      localStorage.setItem('ls_repo',$('inpRepo').value.trim());
+      localStorage.setItem('ls_token',$('inpToken').value.trim());
+      closeModal();
+      showToast('সেটিংস সেভ হয়েছে!','success');
+      syncLive();
+      if(currentPage==='videos') loadReleases();
+      if(currentPage==='history') loadHistory();
+    }
+  });
+}
+
+let prevPage='studio';
+function navigateTo(page,fromPop){
+  if(page==='metaview' && currentPage!=='metaview') prevPage=currentPage;
+  currentPage=page;
+  const hl=page==='metaview'?prevPage:page;   /* single-video metadata keeps its origin tab highlighted */
+  ['studio','videos','meta','history','metaview'].forEach(p=>{
+    const cap=p.charAt(0).toUpperCase()+p.slice(1);
+    const el=$('page'+cap);
+    if(el) el.classList.toggle('active',p===page);
+    const bn=$('bnav'+cap); if(bn) bn.classList.toggle('active',p===hl);
+    const dn=$('dnav'+cap); if(dn) dn.classList.toggle('active',p===hl);
+  });
+  $('btnTopBack').classList.toggle('show',page!=='studio');
+  $('brandGem').style.display=page==='studio'?'':'none';
+  window.scrollTo(0,0);
+  if(page==='videos') loadReleases();
+  if(page==='history') loadHistory();
+  if(page==='meta') loadMetaList();
+}
+function goBack(){
+  if(currentPage==='metaview'){ if(history.state&&history.state.mv) history.back(); else navigateTo(prevPage); }
+  else navigateTo('studio');
+}
+window.addEventListener('popstate',()=>{ if(currentPage==='metaview') navigateTo(prevPage,true); });
+
+/* Bundle Upload */
+function triggerBundlePicker(){ $('bundleFileInput').value=''; $('bundleFileInput').click(); }
+function onBundleInput(e){ if(e.target.files.length) handleBundleFiles(e.target.files); }
+function clearBundleFiles(){
+  picked.zip=picked.audio=picked.srt=picked.json=picked.font=null;
+  $('bundleProgressLabel').classList.remove('show');
+  renderBundleChips();
+  showToast('ফাইল রিসেট হয়েছে।','info');
+}
+const bDrop=$('bundleDropzone');
+['dragenter','dragover'].forEach(ev=>bDrop.addEventListener(ev,e=>{e.preventDefault();bDrop.classList.add('dragover');}));
+['dragleave','drop'].forEach(ev=>bDrop.addEventListener(ev,e=>{e.preventDefault();bDrop.classList.remove('dragover');}));
+bDrop.addEventListener('drop',e=>{ if(e.dataTransfer.files.length) handleBundleFiles(e.dataTransfer.files); });
+
+let hasSrtInsideZip=false;
+async function handleBundleFiles(files){
+  for(const f of files){
+    const n=f.name.toLowerCase();
+    if(n.endsWith('.zip')) picked.zip=f;
+    else if(n.endsWith('.srt')) picked.srt=f;
+    else if(n.endsWith('.json')) picked.json=f;
+    else if(n.endsWith('.ttf')||n.endsWith('.otf')) picked.font=f;
+    else if(/\.(mp3|wav|m4a|ogg|aac|flac)$/.test(n)||f.type.startsWith('audio/')) picked.audio=f;
+  }
+  hasSrtInsideZip=false;
+  if(picked.zip){
+    try{
+      const info=await inspectZip(picked.zip);
+      hasSrtInsideZip=info.hasSrt;
+      if(info.meta){ localStorage.setItem('ls_last_meta',JSON.stringify(info.meta)); renderMeta(info.meta); }
+    }catch(_){}
+  }
+  renderBundleChips();
+  showToast('ফাইল লোড হয়েছে!','success');
+}
+
+function renderBundleChips(){
+  const mk=(ok,txt)=>`<span class="bchip ${ok?'ok':''}"><span class="bchip-txt">${escapeHtml(txt)}</span></span>`;
+  $('bundleChips').innerHTML=
+    mk(!!picked.zip, picked.zip?`✓ ${picked.zip.name}`:'episode.zip')+
+    mk(!!picked.audio, picked.audio?`✓ ${picked.audio.name}`:'Audio')+
+    mk(!!picked.srt||hasSrtInsideZip, picked.srt?`✓ ${picked.srt.name}`:(hasSrtInsideZip?'✓ SRT (Inside Zip)':'SRT'))+
+    mk(!!picked.font, picked.font?`✓ ${picked.font.name}`:'Font (Opt)');
+}
+
+async function inspectZip(file){
+  const buf=await file.arrayBuffer(), u8=new Uint8Array(buf), dv=new DataView(buf);
+  let eocd=-1;
+  for(let i=u8.length-22;i>=Math.max(0,u8.length-65558);i--){ if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;} }
+  if(eocd<0) return {meta:null,hasSrt:false};
+  let off=dv.getUint32(eocd+16,true), cnt=dv.getUint16(eocd+10,true), meta=null, hasSrt=false;
+  const td=new TextDecoder();
+  for(let i=0;i<cnt;i++){
+    if(dv.getUint32(off,true)!==0x02014b50) break;
+    const method=dv.getUint16(off+10,true), csize=dv.getUint32(off+20,true);
+    const nlen=dv.getUint16(off+28,true), elen=dv.getUint16(off+30,true), clen=dv.getUint16(off+32,true), lhoff=dv.getUint32(off+42,true);
+    const name=td.decode(u8.slice(off+46,off+46+nlen)); off+=46+nlen+elen+clen;
+    if(name==='story.srt'||name.endsWith('/story.srt')) hasSrt=true;
+    if(name==='meta.json'||name.endsWith('/meta.json')){
+      const ln=dv.getUint16(lhoff+26,true), le=dv.getUint16(lhoff+28,true);
+      const raw=u8.slice(lhoff+30+ln+le,lhoff+30+ln+le+csize);
+      let txt='';
+      if(method===0) txt=td.decode(raw);
+      else if(method===8 && 'DecompressionStream' in window){
+        const ds=new DecompressionStream('deflate-raw');
+        txt=td.decode(await new Response(new Blob([raw]).stream().pipeThrough(ds)).arrayBuffer());
+      }
+      if(txt) meta=JSON.parse(txt);
+    }
+  }
+  return {meta,hasSrt};
+}
+
+function buildMetaHtml(m){
+  let h='';
+  if(m.title_options?.length){
+    h+='<div style="font-size:11px;font-weight:700;color:var(--muted)">TITLES:</div>';
+    m.title_options.forEach(t=>h+=cpRow(t));
+  }
+  if(m.description){ h+='<div style="font-size:11px;font-weight:700;color:var(--muted);margin-top:8px">DESCRIPTION:</div>'+cpRow(m.description); }
+  if(m.tags?.length){ h+='<div style="font-size:11px;font-weight:700;color:var(--muted);margin-top:8px">TAGS:</div>'+cpRow(m.tags.join(', ')); }
+  return h;
+}
+function renderMeta(m){
+  if(!m) return;
+  $('metaCard').style.display='block';
+  $('metaEmpty').style.display='none';
+  $('metaSlugTag').style.display='';
+  $('metaSlugTag').textContent=m.slug||'episode';
+  $('metaContent').innerHTML=buildMetaHtml(m);
+}
+function cpRow(text){
+  const attr=encodeURIComponent(text).replace(/'/g,'%27');
+  return `<div class="meta-cp"><span>${escapeHtml(text)}</span><button class="btn-sm" onclick="navigator.clipboard.writeText(decodeURIComponent('${attr}'));showToast('কপি হয়েছে!','success')">${ico('copy')}Copy</button></div>`;
+}
+
+function fileToB64(file){
+  return new Promise((res,rej)=>{ const fr=new FileReader(); fr.onload=()=>res(fr.result.split(',')[1]); fr.onerror=()=>rej(fr.error); fr.readAsDataURL(file); });
+}
+
+function requestStart(){
+  if(!picked.zip||!picked.audio) return showToast('অন্তত episode.zip এবং Audio ফাইল দিন!','warning');
+  if(picked.audio && picked.audio.size > 95*1024*1024) return alert('অডিও ফাইল ৯৫ MB-র বেশি! GitHub Blobs API ১০০ MB-র বেশি ফাইল নেয় না। দয়া করে অডিও mp3 ফরম্যাটে দিন (WAV-র বদলে)।');
+  if(!picked.srt && !hasSrtInsideZip) return showToast('story.srt সিলেক্ট করুন (অথবা zip-এ রাখুন)!','warning');
+  const mode=$('selMode').value;
+  openModal({
+    title:'Launch Video Pipeline?',
+    bodyHtml:`<div class="meta-box">
+      <div class="meta-row"><span>Zip:</span><strong>${escapeHtml(picked.zip.name)}</strong></div>
+      <div class="meta-row"><span>Audio:</span><strong>${escapeHtml(picked.audio.name)}</strong></div>
+      <div class="meta-row"><span>SRT:</span><strong>${picked.srt?escapeHtml(picked.srt.name):'Inside ZIP'}</strong></div>
+      <div class="meta-row"><span>Mode:</span><strong>${mode==='full'?'20x Parallel Full (Long)':'1-Min Fast Preview'}</strong></div>
+    </div>`,
+    confirmText:'Upload & Start',
+    onConfirm:()=>{ closeModal(); sfx('launch'); doUploadAndStart(mode); }
+  });
+}
+
+async function doUploadAndStart(mode){
+  const btn=$('btnStart'), prog=$('bundleProgressLabel');
+  try{
+    const {base}=mustCfg();
+    btn.disabled=true; prog.classList.add('show');
+    prog.textContent='১/৩: GitHub ব্রাঞ্চ প্রস্তুত হচ্ছে...';
+    const repoInfo=await gh(base), branch=repoInfo.default_branch||'main';
+    const ref=await gh(`${base}/git/ref/heads/${branch}`), headSha=ref.object.sha;
+    const commit=await gh(`${base}/git/commits/${headSha}`), treeSha=commit.tree.sha;
+
+    const treeItems=[];
+    /* old voice/SRT/JSON are always removed: a leftover voice.m4a or story.json must never mix into a new video */
+    const cleanAll=$('selClean').value==='yes';
+    const oldTree=await gh(`${base}/git/trees/${treeSha}?recursive=1`);
+    for(const it of oldTree.tree){
+      if(it.type!=='blob' || !it.path.startsWith('inputs/') || it.path==='inputs/.gitkeep') continue;
+      if(cleanAll || /^inputs\/(voice\.|story\.(srt|json)$)/.test(it.path)){
+        treeItems.push({path:it.path,mode:'100644',type:'blob',sha:null});
+      }
+    }
+
+    const vExt=(picked.audio.name.split('.').pop()||'mp3').toLowerCase();
+    const q=[{path:'inputs/episode.zip',file:picked.zip},{path:`inputs/voice.${vExt}`,file:picked.audio}];
+    if(picked.srt) q.push({path:'inputs/story.srt',file:picked.srt});
+    if(picked.json) q.push({path:'inputs/story.json',file:picked.json});
+    if(picked.font){ const fe=(picked.font.name.split('.').pop()||'ttf').toLowerCase(); q.push({path:`inputs/font.${fe}`,file:picked.font}); }
+
+    for(let i=0;i<q.length;i++){
+      prog.textContent=`২/৩: আপলোড হচ্ছে (${i+1}/${q.length}): ${q[i].path}...`;
+      const b64=await fileToB64(q[i].file);
+      const blob=await gh(`${base}/git/blobs`,{method:'POST',body:JSON.stringify({content:b64,encoding:'base64'})});
+      const idx=treeItems.findIndex(x=>x.path===q[i].path); if(idx>=0) treeItems.splice(idx,1);
+      treeItems.push({path:q[i].path,mode:'100644',type:'blob',sha:blob.sha});
+    }
+
+    const mBlob=await gh(`${base}/git/blobs`,{method:'POST',body:JSON.stringify({content:`${mode} ${Date.now()}`,encoding:'utf-8'})});
+    const mi=treeItems.findIndex(x=>x.path==='inputs/.mode'); if(mi>=0) treeItems.splice(mi,1);
+    treeItems.push({path:'inputs/.mode',mode:'100644',type:'blob',sha:mBlob.sha});
+
+    prog.textContent='৩/৩: Commit করে সার্ভার চালু হচ্ছে...';
+    const nt=await gh(`${base}/git/trees`,{method:'POST',body:JSON.stringify({base_tree:treeSha,tree:treeItems})});
+    const nc=await gh(`${base}/git/commits`,{method:'POST',body:JSON.stringify({message:`Start (${mode})`,tree:nt.sha,parents:[headSha]})});
+    await gh(`${base}/git/refs/heads/${branch}`,{method:'PATCH',body:JSON.stringify({sha:nc.sha})});
+
+    prog.textContent='✓ আপলোড সম্পন্ন! সার্ভার চালু হয়েছে।';
+    addLog('ok',`Uploaded ${q.length} files (${mode} mode). Starting pipeline...`);
+    showToast('কাজ শুরু হয়েছে!','success');
+    setTimeout(syncLive,2000);
+  }catch(e){
+    prog.textContent='❌ '+e.message;
+    addLog('fail',e.message);
+    showToast(e.message,'error');
+  }finally{ btn.disabled=false; }
+}
+
+function requestDispatchFull(){
+  openModal({
+    title:'Re-Run 20x Full Video?',
+    bodyHtml:'আগের আপলোড করা ফাইল দিয়েই ২০ ইঞ্জিনে Full Video বানাবে?',
+    confirmText:'Launch 20x Engines',
+    onConfirm:async()=>{
+      closeModal(); sfx('launch');
+      try{
+        const {base}=mustCfg(), r=await gh(base), br=r.default_branch||'main';
+        await gh(`${base}/actions/workflows/preview.yml/dispatches`,{method:'POST',body:JSON.stringify({ref:br,inputs:{mode:'full'}})});
+        addLog('info','Dispatched 20x Parallel Full render.');
+        showToast('২০ ইঞ্জিনে রেন্ডার শুরু হয়েছে!','success');
+        setTimeout(syncLive,2000);
+      }catch(e){ showToast(e.message,'error'); }
+    }
+  });
+}
+
+function requestCancelRun(){
+  if(!activeRunId) return;
+  openModal({
+    title:'Stop Running Job?',
+    bodyHtml:'চলমান GitHub Actions রানটি এখনই বন্ধ করবেন?',
+    confirmText:'Stop Run', confirmClass:'btn-modal-danger',
+    onConfirm:async()=>{
+      closeModal();
+      try{
+        const {base}=mustCfg();
+        await gh(`${base}/actions/runs/${activeRunId}/cancel`,{method:'POST'});
+        addLog('warn',`Cancel requested for run #${activeRunId}`);
+        showToast('বন্ধ করার নির্দেশ পাঠানো হয়েছে।','warning');
+        setTimeout(syncLive,2000);
+      }catch(e){ showToast(e.message,'error'); }
+    }
+  });
+}
+
+/* Light / Dark */
+function paintTheme(){
+  const light=document.documentElement.dataset.theme==='light', b=$('btnTheme');
+  b.innerHTML=ico(light?'moon':'sun'); b.title=light?'ডার্ক মোড':'লাইট মোড';
+  document.querySelector('meta[name="theme-color"]').content=light?'#F4F5F9':'#090A0F';
+}
+function toggleTheme(){
+  const next=document.documentElement.dataset.theme==='light'?'dark':'light';
+  document.documentElement.dataset.theme=next; localStorage.setItem('ls_theme',next); paintTheme();
+}
+
+/* Sound effects (synthesised, no files) */
+let soundOn=localStorage.getItem('ls_sound')!=='off', audioCtx=null;
+function tone(freq,at,dur,type='sine',vol=.05){
+  const t=audioCtx.currentTime+at, o=audioCtx.createOscillator(), g=audioCtx.createGain();
+  o.type=type; o.frequency.setValueAtTime(freq,t);
+  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+.012); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g).connect(audioCtx.destination); o.start(t); o.stop(t+dur+.02);
+}
+function sfx(name){
+  if(!soundOn) return;
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended') audioCtx.resume();
+    if(name==='tap') tone(620,0,.07,'triangle',.035);
+    else if(name==='launch') [196,294,392,587].forEach((f,i)=>tone(f,i*.07,.22,'triangle',.05));
+    else if(name==='tick') tone(880,0,.12,'sine',.04);
+    else if(name==='success') [523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.45,'sine',.06));
+    else if(name==='fail') [220,165].forEach((f,i)=>tone(f,i*.18,.32,'sawtooth',.04));
+  }catch(_){}
+}
+function paintSoundBtn(){
+  const b=$('btnSound'); b.innerHTML=ico(soundOn?'sound':'mute');
+  b.setAttribute('aria-pressed',String(soundOn)); b.title=soundOn?'সাউন্ড চালু':'সাউন্ড বন্ধ';
+}
+function toggleSound(){ soundOn=!soundOn; localStorage.setItem('ls_sound',soundOn?'on':'off'); paintSoundBtn(); sfx('tick'); }
+document.addEventListener('click',e=>{ if(e.target.closest('button,a,summary') && !e.target.closest('#btnSound')) sfx('tap'); });
+
+/* Time helpers */
+function fmtDur(ms){
+  const s=Math.max(0,Math.round(ms/1000)), h=Math.floor(s/3600), m=Math.floor(s%3600/60), p=n=>String(n).padStart(2,'0');
+  return h?`${h}:${p(m)}:${p(s%60)}`:`${p(m)}:${p(s%60)}`;
+}
+function spanMs(o){
+  if(!o||!o.started_at) return null;
+  const end=o.completed_at?Date.parse(o.completed_at):(o.status==='completed'?Date.parse(o.started_at):Date.now());
+  return Math.max(0,end-Date.parse(o.started_at));
+}
+/* a running timer keeps ticking between polls through data-since */
+function timeTag(o,cls='stime'){
+  const ms=spanMs(o);
+  if(ms===null || o.conclusion==='skipped') return `<span class="${cls}">—</span>`;
+  const live=o.status==='in_progress'?` data-since="${escapeHtml(o.started_at)}"`:'';
+  return `<span class="${cls}"${live}>${fmtDur(ms)}</span>`;
+}
+setInterval(()=>document.querySelectorAll('[data-since]').forEach(el=>el.textContent=fmtDur(Date.now()-Date.parse(el.dataset.since))),1000);
+
+function stateOf(o){
+  if(!o) return 'wait';
+  if(o.status==='in_progress') return 'run';
+  if(o.status!=='completed') return 'wait';
+  if(o.conclusion==='success') return 'ok';
+  return o.conclusion==='skipped'?'skip':'fail';
+}
+const MARK={ok:'✓',fail:'✕',skip:'–',wait:'·',run:''};
+const STEP_BN=[
+  [/^Checkout/i,'রিপো থেকে ফাইল নামানো'],[/ffmpeg/i,'ffmpeg ইনস্টল'],[/Set up Python/i,'Python সেটআপ'],
+  [/Python packages/i,'Python প্যাকেজ ইনস্টল'],[/Unzip.*Inputs/i,'ফাইল আনজিপ'],[/Unzip render_kit/i,'ইঞ্জিন আনজিপ'],
+  [/Timing, Sound/i,'টাইমিং, সাউন্ড চেক ও সিন ভাগ'],[/Upload Fast Preview/i,'প্রিভিউ আপলোড'],[/Upload work bundle/i,'ইঞ্জিনের জন্য ফাইল আপলোড'],
+  [/Download work bundle/i,'কাজের ফাইল ডাউনলোড'],[/Refresh engine/i,'লেটেস্ট ইঞ্জিন নেওয়া'],[/Sound mix/i,'ভয়েস, মিউজিক ও সাউন্ড মিক্স'],
+  [/Upload mix/i,'মিক্স আপলোড'],[/Render assigned/i,'সিন রেন্ডার'],[/Glitch-check/i,'গ্লিচ চেক'],[/Upload rendered/i,'রেন্ডার করা অংশ আপলোড'],
+  [/Join, Mux/i,'জোড়া লাগানো, QA ও থাম্বনেইল'],[/Publish/i,'রিলিজ প্রকাশ'],[/download-artifact/i,'ফাইল ডাউনলোড']
+];
+const stepName=n=>(STEP_BN.find(([re])=>re.test(n))||[null,n])[1];
+const realSteps=j=>(j?.steps||[]).filter(s=>!/^(Set up job|Complete job|Post )/.test(s.name));
+const openStages={};
+let seenRunId=null, seen=new Set(), firstSync=true;
+
+function parseJobs(jobs){
+  const renders=jobs.filter(j=>j.name.startsWith('render')&&j.conclusion!=='skipped')
+    .sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+  return {
+    prep:jobs.find(j=>j.name==='prepare'), mix:jobs.find(j=>j.name==='mix'), fin:jobs.find(j=>j.name==='finalize'), renders,
+    preview:jobs.some(j=>(j.name.startsWith('render')||j.name==='mix')&&j.conclusion==='skipped')
+  };
+}
+function stepFrac(j){
+  if(!j) return 0;
+  if(j.status==='completed') return 1;
+  const s=realSteps(j); return s.length?s.filter(x=>x.status==='completed').length/s.length:0;
+}
+function progressOf(p){
+  if(p.preview) return Math.round(stepFrac(p.prep)*100);
+  const r=p.renders.length?p.renders.reduce((a,j)=>a+stepFrac(j),0)/p.renders.length:0;
+  return Math.round(stepFrac(p.prep)*15+r*60+stepFrac(p.mix)*10+stepFrac(p.fin)*15);
+}
+
+function stageHtml(key,name,job){
+  const st=stateOf(job), steps=realSteps(job);
+  const cur=steps.find(s=>s.status==='in_progress'), bad=steps.find(s=>s.conclusion==='failure');
+  const now=cur?stepName(cur.name):bad?'ব্যর্থ: '+stepName(bad.name):({wait:'অপেক্ষায়',ok:'সম্পন্ন',skip:'এই মোডে লাগে না',run:'শুরু হচ্ছে',fail:'ব্যর্থ বা বাতিল'})[st];
+  const open=openStages[key]??(st==='run'||st==='fail');
+  return `<details class="stage ${st}" data-key="${key}" ${open?'open':''}>
+    <summary><span class="sdot">${MARK[st]??'·'}</span><span class="sinfo"><div class="sname">${name}</div><div class="snow">${escapeHtml(now)}</div></span>${job?timeTag(job):'<span class="stime">—</span>'}</summary>
+    <div class="steps">${steps.map(s=>`<div class="step ${stateOf(s)}"><span class="sdot">${MARK[stateOf(s)]}</span><span>${escapeHtml(stepName(s.name))}</span>${timeTag(s)}</div>`).join('')}</div></details>`;
+}
+function engineStageHtml(p){
+  const r=p.renders, done=r.filter(j=>stateOf(j)==='ok').length, bad=r.filter(j=>stateOf(j)==='fail').length, running=r.filter(j=>stateOf(j)==='run').length;
+  const st=p.preview?'skip':!r.length?'wait':running?'run':bad?'fail':done===r.length?'ok':'wait';
+  const now=p.preview?'এই মোডে লাগে না':!r.length?'অপেক্ষায়':`${done}/${r.length} শেষ · ${running}টা চলছে`+(bad?` · ${bad}টা ব্যর্থ`:'');
+  const starts=r.map(j=>j.started_at).filter(Boolean).sort(), ends=r.map(j=>j.completed_at).filter(Boolean).sort();
+  const span=starts.length?{started_at:starts[0],status:running?'in_progress':'completed',completed_at:running?null:ends.pop()}:null;
+  const open=openStages.engines??(st==='run'||st==='fail');
+  return `<details class="stage ${st}" data-key="engines" ${open?'open':''}>
+    <summary><span class="sdot">${MARK[st]}</span><span class="sinfo"><div class="sname">রেন্ডার ইঞ্জিন</div><div class="snow">${now}</div></span>${span?timeTag(span):'<span class="stime">—</span>'}</summary>
+    <div class="engines">${r.map((j,i)=>{
+      const cur=realSteps(j).find(s=>s.status==='in_progress');
+      return `<a class="engine ${stateOf(j)}" href="${escapeHtml(j.html_url||'#')}" target="_blank" rel="noopener" title="${escapeHtml(cur?stepName(cur.name):stateOf(j))}">E${i+1}${timeTag(j,'b').replace(/^<span/,'<b').replace(/span>$/,'b>')}</a>`;
+    }).join('')}</div></details>`;
+}
+function renderStages(p){
+  $('stageList').innerHTML=stageHtml('prep','প্রস্তুতি ও সাউন্ড চেক',p.prep)+engineStageHtml(p)+
+    stageHtml('mix','সাউন্ড মিক্স',p.mix)+stageHtml('fin','জোড়া লাগানো ও রিলিজ',p.fin);
+  $('stageList').querySelectorAll('summary').forEach(s=>s.addEventListener('click',()=>{ openStages[s.parentElement.dataset.key]=!s.parentElement.open; }));
+}
+
+/* one console line for every job / step change, stamped with GitHub's own time */
+function logEvents(run,p){
+  const ev=[], add=(key,lvl,text,ts,dur,snd)=>{ if(!seen.has(key)){ seen.add(key); ev.push({lvl,text,ts:ts||new Date().toISOString(),dur,snd}); } };
+  const a=run.run_attempt||1, id=`${run.id}:${a}`;
+  if(seenRunId!==id){
+    seenRunId=id; seen=new Set(); Object.keys(openStages).forEach(k=>delete openStages[k]);
+    add('start','info',`▶ রান #${run.run_number}${a>1?` (চেষ্টা ${a})`:''} শুরু — ${run.display_title||run.name}`,run.run_started_at||run.created_at);
+  }
+  const jobs=[[p.prep,'প্রস্তুতি'],[p.mix,'মিক্স'],[p.fin,'ফাইনাল'],...p.renders.map((j,i)=>[j,`ইঞ্জিন ${i+1}`])];
+  jobs.forEach(([j,label])=>{
+    if(!j||j.conclusion==='skipped') return;
+    const engine=label.startsWith('ইঞ্জিন');
+    if(j.status!=='queued' && j.status!=='waiting' && j.started_at) add(`${j.id}:s`,'info',`${label} শুরু হলো`,j.started_at);
+    realSteps(j).forEach(s=>{
+      if(s.status!=='completed'||s.conclusion==='skipped') return;
+      const ok=s.conclusion==='success';
+      if(engine&&ok) return;   /* 20 engines would flood the console; their steps are in the tiles */
+      add(`${j.id}:${s.number}`,ok?'ok':'fail',`${label} · ${ok?'✓':'✗'} ${stepName(s.name)}`,s.completed_at,spanMs(s));
+    });
+    if(j.status==='completed'){
+      const ok=j.conclusion==='success';
+      add(`${j.id}:e`,ok?'ok':'fail',`${label} ${ok?'শেষ':'ব্যর্থ ('+j.conclusion+')'}`,j.completed_at,spanMs(j),ok?'tick':null);
+    }
+  });
+  let finalSound=null;
+  if(run.status==='completed'){
+    const ok=run.conclusion==='success', ends=jobs.map(([j])=>j?.completed_at).filter(Boolean).sort(), end=ends.pop()||run.updated_at;
+    const before=ev.length;
+    add('end',ok?'ok':'fail',ok?`✓ রান #${run.run_number} সফলভাবে শেষ`:`✗ রান #${run.run_number} থেমেছে: ${run.conclusion}`,end,Date.parse(end)-Date.parse(run.run_started_at||run.created_at));
+    if(ev.length>before){ finalSound=ok?'success':'fail'; if(ok && !firstSync && currentPage==='videos') loadReleases(); }
+  }
+  ev.sort((x,y)=>Date.parse(x.ts)-Date.parse(y.ts));
+  ev.forEach(e=>addLog(e.lvl,e.text,e.ts,e.dur,false));
+  if(ev.length){ renderLogs(); if(!firstSync){ const s=finalSound||ev.find(e=>e.snd)?.snd; if(s) sfx(s); } }
+}
+
+function renderNow(p,running){
+  const bar=$('termNow');
+  if(!running){ bar.classList.remove('show'); return; }
+  const active=[p.prep,p.mix,p.fin].find(j=>j&&j.status==='in_progress');
+  const eng=p.renders.filter(j=>j.status==='in_progress');
+  let text='GitHub সার্ভার পাওয়ার অপেক্ষায়…', obj=null;
+  if(eng.length){ text=`${eng.length}টা ইঞ্জিন একসাথে রেন্ডার করছে`; obj={started_at:eng.map(j=>j.started_at).sort()[0],status:'in_progress'}; }
+  else if(active){ const s=realSteps(active).find(x=>x.status==='in_progress'); text=s?stepName(s.name):'কাজ চলছে'; obj=s||active; }
+  bar.innerHTML=`<span class="pulse"></span><span class="txt">এখন: ${escapeHtml(text)}</span>${obj?timeTag(obj):''}`;
+  bar.classList.add('show');
+}
+function renderClock(run,jobs){
+  const start=run.run_started_at||run.created_at, running=run.status!=='completed';
+  const end=jobs.map(j=>j.completed_at).filter(Boolean).sort().pop()||run.updated_at;
+  const c=$('bigClock');
+  if(running) c.dataset.since=start; else delete c.dataset.since;
+  c.textContent=fmtDur((running?Date.now():Date.parse(end))-Date.parse(start));
+  $('clockLabel').textContent=running?'চলছে':'মোট সময় লেগেছে';
+  const prev=allRuns.find(r=>r.id!==run.id&&r.conclusion==='success'&&r.display_title===run.display_title&&(r.run_attempt||1)===1);
+  $('clockNote').textContent=prev?`একই ধরনের আগের রান: ${fmtDur(Date.parse(prev.updated_at)-Date.parse(prev.run_started_at||prev.created_at))}`:'';
+}
+
+/* Console */
+function addLog(lvl,text,tsIso=null,dur=null,draw=true){
+  logs.push({lvl,text,dur,ts:fmtTime(tsIso||new Date().toISOString())});
+  if(logs.length>600){ logs.shift(); if(clearedCount>0) clearedCount--; }
+  if(draw) renderLogs();
+}
+function setConsoleFilter(m){
+  consoleFilter=m;
+  ['All','Fail','Ok'].forEach(k=>$('flt'+k).classList.toggle('active',k.toLowerCase()===m));
+  renderLogs();
+}
+function zoomConsole(d){
+  consoleFontSize=Math.max(9.5,Math.min(18,consoleFontSize+d));
+  localStorage.setItem('consoleFontSize',String(consoleFontSize));
+  document.documentElement.style.setProperty('--console-size',consoleFontSize+'px');
+}
+function toggleConsoleFullscreen(f=null){
+  const b=$('terminalBox'), bd=$('terminalBackdrop'), btn=$('btnConsoleExpand');
+  const next=f!==null?f:!b.classList.contains('fullscreen');
+  b.classList.toggle('fullscreen',next); bd.classList.toggle('show',next); btn.innerText=next?'Exit':'Full';
+}
+function copyConsoleLogs(){ navigator.clipboard.writeText($('terminalConsole').innerText).then(()=>showToast('Copied!','info')); }
+function clearConsoleLogs(){ clearedCount=logs.length; renderLogs(); }
+let drawnLogs=0;
+function renderLogs(){
+  const vp=$('terminalConsole'), vis=logs.slice(clearedCount).filter(l=>consoleFilter==='all'||(consoleFilter==='fail'?(l.lvl==='fail'||l.lvl==='warn'):l.lvl==='ok'));
+  const atBot=vp.scrollHeight-vp.clientHeight<=vp.scrollTop+35;
+  vp.classList.toggle('still',logs.length===drawnLogs); drawnLogs=logs.length;
+  vp.innerHTML=vis.length?vis.map(l=>{
+    const c=l.lvl==='ok'?'log-success':(l.lvl==='warn'?'log-warning':(l.lvl==='fail'?'log-danger':'log-info'));
+    return `<div class="log-line ${c}"><span class="log-ts">${escapeHtml(l.ts)}</span><span class="log-msg">${escapeHtml(l.text)}</span>${l.dur!=null?`<span class="log-dur">${fmtDur(l.dur)}</span>`:''}</div>`;
+  }).join(''):'<div class="log-line log-info"><span>No logs in this filter.</span></div>';
+  if(atBot) vp.scrollTop=vp.scrollHeight;
+}
+
+/* Live Sync with GitHub Actions Jobs - FILTERED TO PREVIEW.YML ONLY */
+async function syncLive(){
+  const chip=$('connChip'), cTxt=$('connText');
+  let nextMs=12000;
+  try{
+    const c=getCfg();
+    if(!c.token){ chip.className='chip chip-check'; cTxt.innerText='No Token'; return; }
+    const {base}=mustCfg();
+    const data=await gh(`${base}/actions/workflows/preview.yml/runs?per_page=20`);
+    allRuns=data.workflow_runs||[];
+    const latest=allRuns[0];
+    if(!latest){
+      chip.className='chip chip-ok'; cTxt.innerText='Online';
+      setMonitor('idle','System Ready',0,'No runs yet','Idle');
+      return;
+    }
+
+    const jobsData=await gh(`${base}/actions/runs/${latest.id}/jobs?per_page=30`);
+    const jobs=jobsData.jobs||[];
+    const isRunning=latest.status!=='completed';
+    activeRunId=isRunning?latest.id:null;
+    $('btnStop').disabled=!isRunning;
+    $('btnStart').disabled=isRunning;
+
+    chip.className=isRunning?'chip chip-busy':'chip chip-ok';
+    cTxt.innerText=isRunning?'Running':'Online';
+
+    const p=parseJobs(jobs);
+    const rDone=p.renders.filter(j=>j.status==='completed').length;
+    let pct=progressOf(p), state='idle', label='System Ready';
+    if(isRunning){
+      state='running'; nextMs=4500;
+      pct=Math.min(99,pct);
+      if(!p.prep||p.prep.status!=='completed') label='প্রস্তুতি ও সাউন্ড চেক…';
+      else if(p.renders.length && rDone<p.renders.length) label=`রেন্ডার হচ্ছে (${rDone}/${p.renders.length} ইঞ্জিন)`;
+      else if(p.fin && p.fin.status!=='completed') label='জোড়া লাগানো ও QA…';
+      else label=p.preview?'প্রিভিউ শেষ হচ্ছে…':'শেষ হচ্ছে…';
+    }else if(latest.conclusion==='success'){
+      state='ok'; pct=100; label='Completed';
+    }else{
+      state='failed'; label=`Stopped (${latest.conclusion})`;
+    }
+
+    setMonitor(state,label,pct,latest.display_title||latest.name,fmtDT(latest.created_at));
+    renderClock(latest,jobs);
+    renderStages(p);
+    logEvents(latest,p);
+    renderNow(p,isRunning);
+    firstSync=false;
+    if(currentPage==='history') renderHistory();
+  }catch(e){
+    if(cTxt.innerText!=='Offline') addLog('fail','সংযোগ সমস্যা: '+e.message);
+    chip.className='chip chip-off'; cTxt.innerText='Offline';
+  }finally{
+    if(pollTimer) clearTimeout(pollTimer);
+    if(!document.hidden) pollTimer=setTimeout(syncLive,nextMs);
+  }
+}
+
+function setMonitor(state,label,pct,title,tracker){
+  const badge=$('statusBadge'), dot=$('statusDot');
+  badge.className=`status-badge ${state==='ok'?'':state}`;
+  dot.className=`status-dot ${state==='ok'?'':state}`;
+  badge.closest('.monitor-panel').classList.toggle('live',state==='running');
+  $('statusLabel').innerText=label;
+  $('metricPercent').innerText=pct+'%';
+  $('progressBar').style.width=pct+'%';
+  $('projectTitleLabel').innerText=title;
+  $('sceneTrackerLabel').innerText=tracker;
+}
+
+/* Videos / Releases */
+async function loadReleases(){
+  const el=$('videosList');
+  el.innerHTML='<div class="empty-state"><div class="spinner"></div>Loading videos...</div>';
+  try{
+    const {base}=mustCfg();
+    const rels=await gh(`${base}/releases?per_page=15`);
+    $('videosBadge').innerText=rels.length?String(rels.length):'';
+    if(!rels.length){ el.innerHTML=`<div class="empty-state">${ico('video')}এখনো কোনো ভিডিও রিলিজ নেই।<small>Studio থেকে Full Video বানালে এখানে Watch, Download ও Delete পাবেন</small></div>`; return; }
+    el.innerHTML='';
+    rels.forEach(rel=>{
+      const assets=(rel.assets||[]).filter(a=>a.name!=='meta.json' && !/^qa_/i.test(a.name));
+      const card=document.createElement('div'); card.className='item-card';
+      card.innerHTML=`
+        <div class="item-head">
+          <div class="item-ico green">${ico('video','icon-lg')}</div>
+          <div class="item-main"><div class="item-title">${escapeHtml(rel.name||rel.tag_name)}</div><div class="item-sub">${fmtDT(rel.published_at)} &bull; ${assets.length} files</div></div>
+          ${/QA PROBLEM/.test(rel.body||'')?'<span class="st-badge st-warn">QA সমস্যা</span>':'<span class="st-badge st-ok">Ready</span>'}
+        </div>
+        <div class="stat-row">${assets.map(a=>`<span class="stat">${escapeHtml(a.name)} (${fmtMB(a.size)})</span>`).join('')}</div>`;
+      const btns=document.createElement('div'); btns.className='item-btns';
+      assets.forEach(a=>{
+        const video=a.name.endsWith('.mp4');
+        if(!video && !a.name.endsWith('.jpg')) return;
+        const thumb={'thumbA.jpg':'Thumbnail 1','thumbB.jpg':'Thumbnail 2'}[a.name]||a.name.replace('.jpg','');
+        const label=video?(a.name==='short.mp4'?'Short':'Watch'):thumb;
+        const b=document.createElement('button'); b.className='btn-sm'+(video?' btn-sm-success':''); b.innerHTML=ico(video?'eye':'image')+escapeHtml(label);
+        b.onclick=()=>video?watchAsset(a.name,a.browser_download_url,a.id):viewImageModal(a.name,a.browser_download_url,a.id);
+        btns.appendChild(b);
+      });
+      const metaAsset=(rel.assets||[]).find(a=>a.name==='meta.json');
+      if(metaAsset || metaFromBody(rel.body)){
+        const mb=document.createElement('button'); mb.className='btn-sm btn-sm-primary'; mb.innerHTML=ico('tag')+'Metadata';
+        mb.onclick=()=>openMetaView(rel);
+        btns.appendChild(mb);
+      }
+      const delRel=document.createElement('button'); delRel.className='btn-sm btn-sm-danger btn-icon'; delRel.title='Delete Release'; delRel.innerHTML=ico('trash');
+      delRel.onclick=()=>confirmDeleteRelease(rel.id,rel.tag_name,rel.name);
+      btns.appendChild(delRel);
+      card.appendChild(btns); el.appendChild(card);
+    });
+  }catch(e){ el.innerHTML=`<div class="empty-state">${escapeHtml(e.message)}</div>`; }
+}
+
+/* resume: remember where each video was left (keyed by asset id, so a re-rendered file starts fresh) */
+function readPos(){ try{ return JSON.parse(localStorage.getItem('ls_pos')||'{}'); }catch(_){ return {}; } }
+function savePos(v){
+  if(!v.dataset.key || v.readyState<1) return;
+  const all=readPos(), t=v.currentTime, done=v.ended || (v.duration && t>v.duration-3);
+  delete all[v.dataset.key];
+  if(!done && t>1) all[v.dataset.key]=t;
+  try{ localStorage.setItem('ls_pos',JSON.stringify(Object.fromEntries(Object.entries(all).slice(-30)))); }catch(_){}
+}
+function resumeVideo(v,key){
+  v.dataset.key=key;
+  const at=readPos()[key];
+  if(at) v.addEventListener('loadedmetadata',()=>{ v.currentTime=at; },{once:true});
+  ['timeupdate','pause','ended'].forEach(ev=>v.addEventListener(ev,()=>savePos(v)));
+}
+
+function watchAsset(name,url,id){
+  openModal({
+    title:`Watch — ${name}`,
+    bodyHtml:`<video controls playsinline autoplay style="width:100%;max-height:60dvh;border-radius:14px;background:#000" src="${escapeHtml(url)}"></video>`,
+    confirmText:'Download MP4',
+    onConfirm:()=>{ const a=document.createElement('a'); a.href=url; a.download=name; a.click(); }
+  });
+  resumeVideo($('modalBody').querySelector('video'),String(id));
+}
+function viewImageModal(name,url,assetId){
+  openModal({
+    title:name,
+    bodyHtml:`<img src="${escapeHtml(url)}" style="width:100%;border-radius:12px;display:block">`,
+    confirmText:'Download',
+    onConfirm:()=>{ const a=document.createElement('a'); a.href=url; a.download=name; a.click(); }
+  });
+}
+/* Per-video metadata. Read order: release notes (hidden block) -> meta/<tag>.json in this site -> release asset */
+const metaCache={};
+function metaFromBody(body){
+  const m=/<!--BHOOT_META:([A-Za-z0-9+\/=]+)-->/.exec(body||'');
+  if(!m) return null;
+  try{ return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1]),c=>c.charCodeAt(0)))); }catch(_){ return null; }
+}
+async function getReleaseMeta(rel){
+  const key=rel.tag_name;
+  if(metaCache[key]) return metaCache[key];
+  let m=metaFromBody(rel.body);
+  if(!m){
+    try{ const r=await fetch('meta/'+encodeURIComponent(key)+'.json',{cache:'no-store'}); if(r.ok) m=await r.json(); }catch(_){}
+  }
+  if(!m){
+    const a=(rel.assets||[]).find(x=>x.name==='meta.json');
+    if(a){
+      try{ const {base}=mustCfg(); m=await gh(`${base}/releases/assets/${a.id}`,{headers:{'Accept':'application/octet-stream'}}); }
+      catch(_){ try{ const r=await fetch(a.browser_download_url); if(r.ok) m=await r.json(); }catch(__){} }
+    }
+  }
+  if(m) metaCache[key]=m;
+  return m;
+}
+async function openMetaView(rel){
+  const title=rel.name||rel.tag_name;
+  $('mvTitle').innerText=title; $('mvSub').innerText=fmtDT(rel.published_at);
+  $('mvBody').innerHTML='<div class="empty-state"><div class="spinner"></div>Loading metadata...</div>';
+  if(currentPage!=='metaview'){ history.pushState({mv:1},''); }
+  navigateTo('metaview');
+  const m=await getReleaseMeta(rel);
+  if(currentPage!=='metaview' || $('mvTitle').innerText!==title) return;
+  const h=m?buildMetaHtml(m):'';
+  $('mvBody').innerHTML=h||'<div class="empty-state">এই ভিডিওর মেটাডেটা পাওয়া যায়নি।</div>';
+}
+async function loadMetaList(){
+  const el=$('metaList');
+  try{
+    const {base}=mustCfg();
+    if(!el.children.length) el.innerHTML='<div class="empty-state"><div class="spinner"></div>Loading...</div>';
+    const rels=await gh(`${base}/releases?per_page=30`);
+    allReleases=rels;
+    $('metaBadge').innerText=rels.length?String(rels.length):'';
+    if(!rels.length){ el.innerHTML=`<div class="empty-state">${ico('tag')}এখনো কোনো ভিডিও নেই।<small>ভিডিও রেন্ডার হলে এখানে তার মেটাডেটা জমা হবে</small></div>`; }
+    else{
+      el.innerHTML='';
+      rels.forEach(rel=>{
+        const card=document.createElement('div'); card.className='item-card'; card.style.cursor='pointer';
+        card.innerHTML=`<div class="item-head"><div class="item-ico green">${ico('tag','icon-lg')}</div>
+          <div class="item-main"><div class="item-title">${escapeHtml(rel.name||rel.tag_name)}</div><div class="item-sub">${fmtDT(rel.published_at)}</div></div>
+          <span class="st-badge st-ok">Open</span></div>`;
+        card.onclick=()=>openMetaView(rel);
+        el.appendChild(card);
+      });
+    }
+    $('metaEmpty').style.display=(rels.length||$('metaCard').style.display==='block')?'none':'';
+  }catch(e){ el.innerHTML=`<div class="empty-state">${escapeHtml(e.message)}</div>`; }
+}
+function confirmDeleteRelease(relId,tag,name){
+  openModal({
+    title:'Delete Video Release?',
+    bodyHtml:`<strong>${escapeHtml(name||tag)}</strong>-এর সব ভিডিও ও থাম্বনেইল GitHub থেকে ডিলিট করবেন?`,
+    confirmText:'Delete Forever', confirmClass:'btn-modal-danger',
+    onConfirm:async()=>{
+      closeModal();
+      try{
+        const {base}=mustCfg();
+        await gh(`${base}/releases/${relId}`,{method:'DELETE'});
+        await gh(`${base}/git/refs/tags/${encodeURIComponent(tag)}`,{method:'DELETE'}).catch(()=>{});
+        showToast('ডিলিট হয়েছে!','success'); loadReleases();
+      }catch(e){ showToast(e.message,'error'); }
+    }
+  });
+}
+
+/* History - FILTERED TO PREVIEW.YML ONLY */
+function setHistoryFilter(f){
+  historyFilter=f;
+  ['All','Running','Success','Failed'].forEach(k=>$('hFlt'+k).classList.toggle('active',k.toLowerCase()===f));
+  renderHistory();
+}
+async function loadHistory(){
+  $('historyList').innerHTML='<div class="empty-state"><div class="spinner"></div>Loading runs...</div>';
+  try{
+    const {base}=mustCfg();
+    const d=await gh(`${base}/actions/workflows/preview.yml/runs?per_page=20`);
+    allRuns=d.workflow_runs||[];
+    renderHistory();
+  }catch(e){ $('historyList').innerHTML=`<div class="empty-state">${escapeHtml(e.message)}</div>`; }
+}
+function renderHistory(){
+  const el=$('historyList');
+  const list=allRuns.filter(r=>{
+    if(historyFilter==='running') return r.status!=='completed';
+    if(historyFilter==='success') return r.status==='completed' && r.conclusion==='success';
+    if(historyFilter==='failed') return r.status==='completed' && r.conclusion!=='success';
+    return true;
+  });
+  $('historyBadge').innerText=allRuns.length?String(allRuns.length):'';
+  if(!list.length){ el.innerHTML=`<div class="empty-state">${ico('history')}কোনো রান পাওয়া যায়নি।</div>`; return; }
+  el.innerHTML='';
+  list.forEach(r=>{
+    const run=r.status!=='completed', ok=r.conclusion==='success';
+    const cls=run?'st-run':(ok?'st-ok':'st-fail');
+    const stTxt=run?'Running':(ok?'Success':(r.conclusion||'Failed'));
+    const card=document.createElement('div'); card.className=`item-card ${run?'rendering':''}`;
+    card.innerHTML=`
+      <div class="item-head">
+        <div class="item-ico ${run?'blue':(ok?'green':'')}">${ico('history','icon-lg')}</div>
+        <div class="item-main"><div class="item-title">#${r.run_number} • ${escapeHtml(r.display_title||r.name)}</div><div class="item-sub">${fmtDT(r.created_at)}${run?'':' · সময় '+fmtDur(Date.parse(r.updated_at)-Date.parse(r.run_started_at||r.created_at))}</div></div>
+        <span class="st-badge ${cls}">${escapeHtml(stTxt)}</span>
+      </div>`;
+    const btns=document.createElement('div'); btns.className='item-btns';
+    const logA=document.createElement('a'); logA.className='btn-sm'; logA.href=r.html_url; logA.target='_blank'; logA.innerHTML=ico('eye')+'Logs'; btns.appendChild(logA);
+    if(!run){
+      const rr=document.createElement('button'); rr.className='btn-sm btn-sm-primary'; rr.innerHTML=ico('refresh')+'Re-run'; rr.onclick=()=>rerunJob(r.id,r.run_number); btns.appendChild(rr);
+      const dl=document.createElement('button'); dl.className='btn-sm btn-sm-danger btn-icon'; dl.title='Delete Run'; dl.innerHTML=ico('trash'); dl.onclick=()=>confirmDeleteRun(r.id,r.run_number); btns.appendChild(dl);
+    }else{
+      const cn=document.createElement('button'); cn.className='btn-sm btn-sm-danger'; cn.innerText='Cancel'; cn.onclick=()=>{activeRunId=r.id;requestCancelRun();}; btns.appendChild(cn);
+    }
+    card.appendChild(btns); el.appendChild(card);
+  });
+}
+async function rerunJob(id,num){
+  try{ const {base}=mustCfg(); const run=allRuns.find(r=>r.id===id);
+    const what=(run && run.conclusion!=='success')?'rerun-failed-jobs':'rerun';   /* keep finished engines' work */
+    await gh(`${base}/actions/runs/${id}/${what}`,{method:'POST'}); showToast(`#${num} আবার চালু হয়েছে!`,'success'); syncLive(); }
+  catch(e){ showToast(e.message,'error'); }
+}
+function confirmDeleteRun(id,num){
+  openModal({
+    title:`Delete Run #${num}?`,
+    bodyHtml:'GitHub Actions লিস্ট থেকে এই রান ও এর লগ মুছবেন?',
+    confirmText:'Delete', confirmClass:'btn-modal-danger',
+    onConfirm:async()=>{
+      closeModal();
+      try{ const {base}=mustCfg(); await gh(`${base}/actions/runs/${id}`,{method:'DELETE'}); showToast('ডিলিট হয়েছে!','success'); loadHistory(); }
+      catch(e){ showToast(e.message,'error'); }
+    }
+  });
+}
+
+// সার্ভারে থাকা episode.zip থেকে টাইটেল, ডেসক্রিপশন, ট্যাগ দেখায়
+async function loadServerMeta(){
+  try{
+    const r=await fetch('inputs/episode.zip?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok) return;
+    const info=await inspectZip(await r.blob());
+    if(info.meta && !picked.zip){ localStorage.setItem('ls_last_meta',JSON.stringify(info.meta)); renderMeta(info.meta); }
+  }catch(_){}
+}
+
+window.addEventListener('pagehide',()=>document.querySelectorAll('#modalBody video').forEach(savePos));
+
+(function init(){
+  paintSoundBtn();
+  paintTheme();
+  try{ const m=JSON.parse(localStorage.getItem('ls_last_meta')||'null'); if(m) renderMeta(m); }catch(_){}
+  loadServerMeta();
+  if(!getCfg().token) openSettingsModal();
+  else syncLive();
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden && getCfg().token) syncLive(); });
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) loadServerMeta(); });
+})();
+</script>
+</body>
+</html>

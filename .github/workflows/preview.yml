@@ -1,0 +1,559 @@
+name: LANTERN STUDIO (1-Min Preview + 20x Parallel Full)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'inputs/.mode'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'preview or full'
+        required: false
+        default: 'full'
+        type: choice
+        options:
+          - preview
+          - full
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bhoot-studio
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      mode: ${{ steps.prep.outputs.mode }}
+      chunks: ${{ steps.prep.outputs.chunks }}
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Force Unzip Fresh render_kit & Extract Fresh Inputs
+        run: |
+          test -f render_kit.zip || { echo "ERROR: render_kit.zip missing!"; exit 1; }
+          unzip -o -q render_kit.zip
+          test -f scripts/ci_episode.sh || { echo "ERROR: scripts/ci_episode.sh missing!"; exit 1; }
+          
+          for f in story.srt story.json; do
+            if unzip -Z1 inputs/episode.zip 2>/dev/null | grep -qE "(^|/)$f\$"; then
+              unzip -j -o -q inputs/episode.zip "*$f" -d inputs/
+            fi
+          done
+
+      - name: Install ffmpeg (static build from GitHub — no Ubuntu mirror)
+        timeout-minutes: 12
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            for i in 1 2 3; do
+              curl -fsSL --retry 3 --max-time 180 -o /tmp/ff.tar.xz \
+                https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz && break
+              echo "::warning::ffmpeg download attempt $i failed — retrying"; sleep 5
+            done
+            if mkdir -p /tmp/ff && tar -xJf /tmp/ff.tar.xz -C /tmp/ff --strip-components=1; then
+              sudo cp /tmp/ff/bin/ffmpeg /tmp/ff/bin/ffprobe /usr/local/bin/
+            else
+              echo "::warning::static ffmpeg unavailable - installing from Ubuntu"
+              sudo apt-get update -qq || true
+              sudo apt-get install -y -qq ffmpeg
+            fi
+          fi
+          ffmpeg -version | head -1
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install Python packages & verify RAQM
+        run: |
+          python -m pip install --upgrade pip
+          pip install pillow==13.0.0 numpy==2.5.3 scipy==1.18.1 opencv-python-headless==5.0.0.93
+          python -c "from PIL import features; assert features.check('raqm')" || {
+            echo "::warning::RAQM missing — installing libfribidi0 (apt, time-limited)"
+            APT="sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o DPkg::Lock::Timeout=60"
+            timeout 200 $APT install -y -qq --no-install-recommends libfribidi0 libraqm0 || { timeout 180 $APT update -qq; timeout 200 $APT install -y -qq --no-install-recommends libfribidi0 libraqm0; }
+            python -c "from PIL import features; assert features.check('raqm'), 'RAQM missing!'"
+          }
+
+      - name: Timing, Sound Check, Length Guard & Split 10 Chunks
+        id: prep
+        run: |
+          set -euo pipefail
+          ROOT=$(pwd); OUT=$ROOT/out; W=$ROOT/work
+          mkdir -p "$OUT" "$W"
+          
+          echo "=== Inputs Verification ==="
+          ls -la inputs/
+          
+          unzip -o -q inputs/episode.zip -d "$W"
+          chmod -R u+w "$W" inputs   # files from a zip can be read-only (e.g. story.srt) — make them writable
+          rm -f "$W"/sfx.py "$W"/render.py "$W"/lib.py "$W"/music.py "$W"/toon.py "$W"/text.py
+          cp engine/*.py "$W"/
+          cp -r assets "$W"/assets
+          
+          VOICE=$(ls inputs/voice.* | head -1)
+          cp -f "$VOICE" inputs/story.srt "$W"/
+          [ -f inputs/story.json ] && cp -f inputs/story.json "$W"/
+          FONT=$(ls inputs/font.ttf inputs/font.otf 2>/dev/null | head -1 || true)
+          [ -n "$FONT" ] && cp "$FONT" "$W"/
+
+          cd "$W"
+          grep -q "voice_guard" sfx.py || { echo "CRITICAL: sfx.py missing voice_guard"; exit 1; }
+
+          FONT=$(ls font.ttf font.otf 2>/dev/null | head -1 || true)
+          [ -n "$FONT" ] && export BHOOT_FONT="$W/$FONT"
+          VOICE=$(ls voice.* | grep -v '^voice.wav$' | head -1 || ls voice.wav)
+          SCRIPT_ARG=""; [ -f story.json ] && SCRIPT_ARG="--script story.json"
+          OFFSET=$(python3 -c "import json;print(json.load(open('meta.json')).get('srt_offset',0))")
+
+          if ! python3 "$ROOT"/scripts/srt_timing.py story.srt "$VOICE" timing/ $SCRIPT_ARG --offset "$OFFSET" 2>&1 | tee "$OUT"/timing_log.txt; then
+            echo "TIMING SCRIPT FAILED"; exit 1
+          fi
+          if grep -q '^PROBLEM' "$OUT"/timing_log.txt; then
+            echo "TIMING PROBLEM"; exit 1
+          fi
+          cp timing/voice.wav voice.wav
+
+          # Length Guard
+          python3 - <<'PY'
+          import json, wave, scenes
+          w = wave.open('voice.wav'); vdur = w.getnframes() / w.getframerate()
+          segs = json.load(open('timing/segments.json', encoding='utf-8'))
+          srt_end = max(s['end'] for s in segs)
+          total = max(float(s[2]) for s in scenes.SCENES)
+          print(f"Voice: {vdur:.1f}s | SRT End: {srt_end:.1f}s | Scenes Total: {total:.1f}s", flush=True)
+          if total < srt_end - 1.0 or total < vdur - 3.0:
+              raise SystemExit(f"LENGTH PROBLEM: episode.zip covers only {total:.1f}s but the voice is {vdur:.1f}s! Send the full SRT to Claude to get an updated episode.zip.")
+          PY
+
+          # Read only the FIRST word from inputs/.mode
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            MODE="${{ github.event.inputs.mode }}"
+          elif [ -f "$ROOT/inputs/.mode" ]; then
+            MODE=$(awk 'NF{print tolower($1); exit}' "$ROOT/inputs/.mode")
+          else
+            MODE="preview"
+          fi
+          [ "$MODE" = "full" ] || MODE="preview"
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+
+          # FULL mode: the sound mix runs in its own job ("mix") at the same time as the render engines, and the
+          # 9 sample stills are skipped (they are for preview only). PREVIEW mode keeps everything here.
+          if [ "$MODE" = "preview" ]; then
+            if ! python3 sound.py 2>&1 | tee "$OUT"/sound_log.txt; then
+              echo "SOUND CHECK FAILED"; exit 1
+            fi
+
+            # Fast Contact Sheet
+            python3 - <<'PY'
+          import glob, math, subprocess, scenes
+          from PIL import Image, ImageDraw
+          sc = scenes.SCENES
+          n = min(9, len(sc))
+          idxs = sorted({round(i * (len(sc) - 1) / max(1, n - 1)) for i in range(n)})
+          args = [f"{sc[i][0]}:{round((sc[i][1] + sc[i][2]) / 2, 2)}" for i in idxs]
+          subprocess.check_call(["python3", "render.py", "still"] + args)
+          imgs = sorted(glob.glob("still_*.png"))[:9]
+          cols = 3; rows = math.ceil(len(imgs) / cols)
+          W, H = 640, 360
+          sheet = Image.new("RGB", (W * cols, H * rows), (18, 20, 26))
+          dr = ImageDraw.Draw(sheet)
+          for k, p in enumerate(imgs):
+              im = Image.open(p).resize((W, H))
+              x, y = (k % cols) * W, (k // cols) * H
+              sheet.paste(im, (x, y))
+              dr.rectangle([x + 6, y + 6, x + 280, y + 32], fill=(0, 0, 0))
+              dr.text((x + 12, y + 12), p.replace("still_", "").replace(".png", ""), fill=(255, 220, 100))
+          sheet.save("../out/contact.jpg", quality=88)
+          for p in imgs:
+              import os; os.remove(p)
+          PY
+
+            # 60-second Preview clip with visible warning on failure
+            sed -i 's/a + 30/a + 60/g' "$ROOT"/scripts/ci_preview.py 2>/dev/null || true
+            python3 "$ROOT"/scripts/ci_preview.py "$OUT" || echo "::warning::preview clip failed — see log above"
+          fi
+
+          CHUNKS=$(python3 - <<'PY'
+          import json, scenes
+          sc = [(s[0], max(0.5, float(s[2]) - float(s[1])) + (0.5 if len(s) > 3 and s[3] == 'dis' else 0.0))
+                for s in scenes.SCENES]
+          nj = min(20, len(sc))
+          buckets = [{"id": i, "dur": 0.0, "scenes": []} for i in range(nj)]
+          for name, dur in sorted(sc, key=lambda x: -x[1]):
+              b = min(buckets, key=lambda x: x["dur"])
+              b["scenes"].append(name)
+              b["dur"] += dur
+          print(json.dumps([{"id": b["id"], "scenes": b["scenes"]} for b in buckets if b["scenes"]]))
+          PY
+          )
+          echo "chunks=$CHUNKS" >> "$GITHUB_OUTPUT"
+
+      - name: Upload Fast Preview outputs & logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-out
+          path: out/
+          overwrite: true
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Upload work bundle for parallel engines
+        if: steps.prep.outputs.mode == 'full'
+        uses: actions/upload-artifact@v4
+        with:
+          name: work-bundle
+          path: work/
+          overwrite: true
+          retention-days: 5
+
+  render:
+    needs: prepare
+    if: needs.prepare.outputs.mode == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        chunk: ${{ fromJson(needs.prepare.outputs.chunks) }}
+    steps:
+      - name: Install ffmpeg (static build from GitHub — no Ubuntu mirror)
+        timeout-minutes: 12
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            for i in 1 2 3; do
+              curl -fsSL --retry 3 --max-time 180 -o /tmp/ff.tar.xz \
+                https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz && break
+              echo "::warning::ffmpeg download attempt $i failed — retrying"; sleep 5
+            done
+            if mkdir -p /tmp/ff && tar -xJf /tmp/ff.tar.xz -C /tmp/ff --strip-components=1; then
+              sudo cp /tmp/ff/bin/ffmpeg /tmp/ff/bin/ffprobe /usr/local/bin/
+            else
+              echo "::warning::static ffmpeg unavailable - installing from Ubuntu"
+              sudo apt-get update -qq || true
+              sudo apt-get install -y -qq ffmpeg
+            fi
+          fi
+          ffmpeg -version | head -1
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install Python packages
+        run: |
+          pip install pillow==13.0.0 numpy==2.5.3 scipy==1.18.1 opencv-python-headless==5.0.0.93
+          python -c "from PIL import features; assert features.check('raqm')" || {
+            echo "::warning::RAQM missing — installing libfribidi0 (apt, time-limited)"
+            APT="sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o DPkg::Lock::Timeout=60"
+            timeout 200 $APT install -y -qq --no-install-recommends libfribidi0 libraqm0 || { timeout 180 $APT update -qq; timeout 200 $APT install -y -qq --no-install-recommends libfribidi0 libraqm0; }
+            python -c "from PIL import features; assert features.check('raqm'), 'RAQM missing!'"
+          }
+
+      - name: Download work bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: work-bundle
+          path: work/
+
+      # Always use the LATEST render_kit.zip from the repo (so a fixed engine works even on "Re-run failed jobs")
+      - name: Checkout repo (for latest render_kit)
+        uses: actions/checkout@v4
+        with:
+          path: repo
+          ref: ${{ github.event.repository.default_branch }}   # LATEST main, also on "Re-run failed jobs"
+
+      - name: Refresh engine from latest render_kit
+        run: |
+          unzip -o -q repo/render_kit.zip -d kit
+          cp kit/engine/*.py work/
+          grep -c "box entirely outside" work/toon.py || echo "::warning::render_kit.zip in the repo is older than 8 Dec fix"
+
+      - name: Restore earlier segments if re-running
+        if: github.run_attempt > 1      # only on "Re-run" — first runs have nothing to restore (no red notes)
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: segs-${{ matrix.chunk.id }}
+          path: work/
+
+      - name: Render assigned scenes (Safe 2 workers)
+        timeout-minutes: 100      # below the job limit, so finished segments are still uploaded
+        env:
+          CHUNK_SCENES: ${{ toJson(matrix.chunk.scenes) }}
+        run: |
+          cd work
+          free -m
+          FONT=$(ls font.ttf font.otf 2>/dev/null | head -1 || true)
+          [ -n "$FONT" ] && export BHOOT_FONT="$(pwd)/$FONT"
+          python3 - <<'PY'
+          import os, json, subprocess
+          sc = json.loads(os.environ["CHUNK_SCENES"])
+          todo = [s for s in sc if not os.path.exists(f"seg_{s}.mp4")]
+          print(f"Total scenes: {len(sc)}, To render: {len(todo)}", flush=True)
+          if todo:
+              subprocess.check_call(["python3", "render.py", "all"] + todo)
+          PY
+          free -m
+
+      - name: Glitch-check this engine's segments (never fails the job)
+        if: always()
+        env:
+          CHUNK_SCENES: ${{ toJson(matrix.chunk.scenes) }}
+        run: |
+          cd work
+          python3 ../kit/scripts/ci_qa_segments.py qa_seg_${{ matrix.chunk.id }}.txt $(python3 -c "import json,os;print(' '.join(json.loads(os.environ['CHUNK_SCENES'])))") || true
+
+      - name: Check memory logs
+        if: always()
+        run: dmesg | grep -i -E "killed process|out of memory" || true
+
+      - name: Upload rendered segments
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: segs-${{ matrix.chunk.id }}
+          path: |
+            work/seg_*.mp4
+            work/qa_seg_*.txt
+            !work/seg_*.tmp.mp4
+          overwrite: true
+          if-no-files-found: ignore
+          retention-days: 5
+
+  mix:
+    needs: prepare
+    if: needs.prepare.outputs.mode == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Install ffmpeg (static build from GitHub — no Ubuntu mirror)
+        timeout-minutes: 12
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            for i in 1 2 3; do
+              curl -fsSL --retry 3 --max-time 180 -o /tmp/ff.tar.xz \
+                https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz && break
+              echo "::warning::ffmpeg download attempt $i failed — retrying"; sleep 5
+            done
+            if mkdir -p /tmp/ff && tar -xJf /tmp/ff.tar.xz -C /tmp/ff --strip-components=1; then
+              sudo cp /tmp/ff/bin/ffmpeg /tmp/ff/bin/ffprobe /usr/local/bin/
+            else
+              echo "::warning::static ffmpeg unavailable - installing from Ubuntu"
+              sudo apt-get update -qq || true
+              sudo apt-get install -y -qq ffmpeg
+            fi
+          fi
+          ffmpeg -version | head -1
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install Python packages
+        run: |
+          pip install pillow==13.0.0 numpy==2.5.3 scipy==1.18.1 opencv-python-headless==5.0.0.93
+          python -c "from PIL import features; assert features.check('raqm')" || {
+            echo "::warning::RAQM missing — installing libfribidi0 (apt, time-limited)"
+            APT="sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o DPkg::Lock::Timeout=60"
+            timeout 200 $APT install -y -qq --no-install-recommends libfribidi0 libraqm0 || { timeout 180 $APT update -qq; timeout 200 $APT install -y -qq --no-install-recommends libfribidi0 libraqm0; }
+            python -c "from PIL import features; assert features.check('raqm'), 'RAQM missing!'"
+          }
+
+      - name: Download work bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: work-bundle
+          path: work/
+
+      # Always use the LATEST render_kit.zip from the repo (so a fixed engine works even on "Re-run failed jobs")
+      - name: Checkout repo (for latest render_kit)
+        uses: actions/checkout@v4
+        with:
+          path: repo
+          ref: ${{ github.event.repository.default_branch }}   # LATEST main, also on "Re-run failed jobs"
+
+      - name: Refresh engine from latest render_kit
+        run: |
+          unzip -o -q repo/render_kit.zip -d kit
+          cp kit/engine/*.py work/
+          grep -c "box entirely outside" work/toon.py || echo "::warning::render_kit.zip in the repo is older than 8 Dec fix"
+
+      - name: Sound mix (auto voice-guard)
+        run: |
+          set -o pipefail
+          cd work
+          python3 sound.py 2>&1 | tee sound_log.txt
+
+      - name: Upload mix
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mix
+          path: |
+            work/mix.wav
+            work/sound_log.txt
+          overwrite: true
+          if-no-files-found: ignore
+          retention-days: 5
+
+  finalize:
+    needs: [prepare, render, mix]
+    if: always() && needs.prepare.outputs.mode == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Force Unzip render_kit
+        run: test -f render_kit.zip && unzip -o -q render_kit.zip
+
+      - name: Install ffmpeg (static build from GitHub — no Ubuntu mirror)
+        timeout-minutes: 12
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            for i in 1 2 3; do
+              curl -fsSL --retry 3 --max-time 180 -o /tmp/ff.tar.xz \
+                https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz && break
+              echo "::warning::ffmpeg download attempt $i failed — retrying"; sleep 5
+            done
+            if mkdir -p /tmp/ff && tar -xJf /tmp/ff.tar.xz -C /tmp/ff --strip-components=1; then
+              sudo cp /tmp/ff/bin/ffmpeg /tmp/ff/bin/ffprobe /usr/local/bin/
+            else
+              echo "::warning::static ffmpeg unavailable - installing from Ubuntu"
+              sudo apt-get update -qq || true
+              sudo apt-get install -y -qq ffmpeg
+            fi
+          fi
+          ffmpeg -version | head -1
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install Python packages
+        run: |
+          pip install pillow==13.0.0 numpy==2.5.3 scipy==1.18.1 opencv-python-headless==5.0.0.93
+          python -c "from PIL import features; assert features.check('raqm')" || {
+            echo "::warning::RAQM missing — installing libfribidi0 (apt, time-limited)"
+            APT="sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o DPkg::Lock::Timeout=60"
+            timeout 200 $APT install -y -qq --no-install-recommends libfribidi0 libraqm0 || { timeout 180 $APT update -qq; timeout 200 $APT install -y -qq --no-install-recommends libfribidi0 libraqm0; }
+            python -c "from PIL import features; assert features.check('raqm'), 'RAQM missing!'"
+          }
+
+      - name: Download work bundle & all parallel segments
+        run: mkdir -p work out
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: work-bundle
+          path: work/
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: segs-*
+          merge-multiple: true
+          path: work/
+
+      - uses: actions/download-artifact@v4
+        continue-on-error: true      # if the mix job failed, the next step says so clearly
+        with:
+          name: mix
+          path: work/
+
+      - name: Refresh engine from latest render_kit
+        run: |
+          git fetch -q origin ${{ github.event.repository.default_branch }} && git checkout -q FETCH_HEAD -- render_kit.zip || true
+          unzip -o -q render_kit.zip
+          cp engine/*.py work/
+
+      - name: Join, Mux, QA & Thumbnails
+        run: |
+          set -euo pipefail
+          ROOT=$(pwd); OUT=$ROOT/out; W=$ROOT/work
+          cd "$W"
+          FONT=$(ls font.ttf font.otf 2>/dev/null | head -1 || true)
+          [ -n "$FONT" ] && export BHOOT_FONT="$W/$FONT"
+
+          test -f mix.wav || { echo "NO mix.wav — the 'mix' job failed: send its sound_log to Claude"; exit 1; }
+          python3 "$ROOT"/scripts/ci_join.py video.mp4
+
+          # segments are already final quality — join + mux WITHOUT re-encoding the video
+          TOTAL_DUR=$(python3 -c "import scenes; print(max(float(s[2]) for s in scenes.SCENES))")
+          ffmpeg -v error -y -i video.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy \
+            -c:a aac -b:a 192k -t "$TOTAL_DUR" -movflags +faststart "$OUT"/final.mp4
+
+          # QA: video was checked per segment on the engines; here: streams + audio + the joins between segments
+          QA=$(python3 -c "
+          import json; m = json.load(open('meta.json'))
+          eb = ','.join(f'{a}-{b}' for a, b in m.get('expect_black', []))
+          print(f\"--expect-black={eb} --flashes={','.join(map(str, m.get('flashes', [])))} --cuts={','.join(map(str, m.get('cuts', [])))}\")")
+          WIN=$(python3 -c "import scenes; print(','.join(str(float(s[1])) for s in scenes.SCENES[1:]))")
+          set +e
+          python3 "$ROOT"/scripts/qa_check.py "$OUT"/final.mp4 --skip-video --windows "$WIN" $QA 2>&1 | tee "$OUT"/qa_log.txt; QA_RC=${PIPESTATUS[0]}
+          if ls qa_seg_*.txt >/dev/null 2>&1 && grep -h '^PROBLEM' qa_seg_*.txt > /tmp/segqa.txt; then
+            echo "--- per-segment checks (render engines) ---" | tee -a "$OUT"/qa_log.txt
+            tee -a "$OUT"/qa_log.txt < /tmp/segqa.txt
+            QA_RC=1
+          fi
+          set -e
+          [ -f qa_sheet.jpg ] && cp qa_sheet.jpg "$OUT"/
+
+          python3 thumbnail.py          # thumbA.jpg + thumbB.jpg (no Shorts — user's rule 8 Dec 2026)
+          [ -f thumbA.jpg ] && cp thumbA.jpg "$OUT"/
+          [ -f thumbB.jpg ] && cp thumbB.jpg "$OUT"/
+          cp meta.json "$OUT"/
+          QS_RC=0
+
+          echo "QA_RC=$QA_RC" >> "$GITHUB_ENV"
+          echo "QS_RC=$QS_RC" >> "$GITHUB_ENV"
+
+      - name: Publish Direct Download Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          SLUG=$(python3 -c "import json;print(json.load(open('out/meta.json')).get('slug','episode'))")
+          TAG="v${{ github.run_number }}-${SLUG}"
+          FILES=""
+          for f in out/final.mp4 out/thumbA.jpg out/thumbB.jpg out/qa_sheet.jpg out/meta.json out/qa_log.txt; do
+            [ -f "$f" ] && FILES="$FILES $f"
+          done
+          NOTE="20-Engine Parallel Render"
+          if [ "${QA_RC:-0}" != "0" ] || [ "${QS_RC:-0}" != "0" ]; then
+            NOTE="⚠️ QA PROBLEM DETECTED - check qa_log.txt"
+          fi
+          # keep the metadata inside the release notes too, so the web app can read it without downloading meta.json
+          META_B64=$(python3 -c "
+          import json,base64
+          m=json.load(open('out/meta.json'))
+          sub={k:m.get(k) for k in ('slug','title','title_options','description','tags')}
+          print(base64.b64encode(json.dumps(sub,ensure_ascii=False).encode()).decode())")
+          NOTE="$NOTE
+
+          <!--BHOOT_META:${META_B64}-->"
+          if gh release view "$TAG" >/dev/null 2>&1; then     # a re-run: replace the files of the same release
+            gh release upload "$TAG" $FILES --clobber
+            gh release edit "$TAG" --notes "$NOTE"
+          else
+            gh release create "$TAG" $FILES --title "$SLUG (#${{ github.run_number }})" --notes "$NOTE"
+          fi
+
+      - name: Upload final artifacts (only if the release could not be published)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-out
+          path: out/
+          if-no-files-found: ignore

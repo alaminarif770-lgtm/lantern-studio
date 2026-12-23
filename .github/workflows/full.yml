@@ -1,0 +1,114 @@
+name: 2. Full Video Render
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: bhoot-full
+  cancel-in-progress: false
+
+jobs:
+  full:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Unzip render_kit if needed
+        run: |
+          if [ ! -f scripts/ci_episode.sh ] && [ -f render_kit.zip ]; then
+            unzip -o render_kit.zip
+          fi
+          test -f scripts/ci_episode.sh || { echo "ERROR: render_kit.zip or scripts/ci_episode.sh missing!"; exit 1; }
+
+      - name: Install system packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libraqm0 libfribidi0 libharfbuzz0b zip unzip fonts-noto-core
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install Python packages & verify RAQM
+        run: |
+          python -m pip install --upgrade pip
+          pip install pillow==13.0.0 numpy==2.5.3 scipy==1.18.1 opencv-python-headless==5.0.0.93
+          python -c "from PIL import features; assert features.check('raqm'), 'RAQM missing!'"
+
+      - name: Run Full Render
+        run: bash scripts/ci_episode.sh full
+
+      - name: Upload full bundle (zip)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: full-out
+          path: out/
+          if-no-files-found: ignore
+
+      - name: Upload final.mp4
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          path: out/final.mp4
+          archive: false
+          if-no-files-found: ignore
+
+      - name: Upload short.mp4
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          path: out/short.mp4
+          archive: false
+          if-no-files-found: ignore
+
+      - name: Upload thumbA.jpg
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          path: out/thumbA.jpg
+          archive: false
+          if-no-files-found: ignore
+
+      - name: Upload thumbB.jpg
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          path: out/thumbB.jpg
+          archive: false
+          if-no-files-found: ignore
+
+      - name: Upload qa_sheet.jpg
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          path: out/qa_sheet.jpg
+          archive: false
+          if-no-files-found: ignore
+
+      - name: Upload meta.json
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          path: out/meta.json
+          archive: false
+          if-no-files-found: ignore
+
+      - name: Upload qa_log.txt
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          path: out/qa_log.txt
+          archive: false
+          if-no-files-found: ignore
+
+      - name: Upload qa_short_log.txt
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          path: out/qa_short_log.txt
+          archive: false
+          if-no-files-found: ignore

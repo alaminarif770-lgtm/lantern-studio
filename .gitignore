@@ -1,0 +1,5 @@
+work/
+out/
+_join.txt
+__pycache__/
+*.pyc
