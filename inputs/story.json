@@ -1,94 +1,423 @@
 {
-  "title": "The Porch Light Rule",
-  "speakers": {
-    "Speaker 1": "Charon",
-    "Speaker 2": "Orus",
-    "Speaker 3": "Leda"
+ "title": "The 3 A.M. School Bus",
+ "speakers": {
+  "Speaker 1": "Charon",
+  "Speaker 2": "Algenib",
+  "Speaker 3": "Iapetus",
+  "Speaker 4": "Kore",
+  "Speaker 5": "Puck",
+  "Speaker 6": "Leda"
+ },
+ "styles": {
+  "narr": "American English. A man in his thirties quietly telling a chilling childhood memory late at night. Low, calm, slow, suspenseful.",
+  "grandpa": "American English. An old small-town grandfather, rough gentle voice, serious, holding back deep feeling.",
+  "driver": "American English. An elderly 1940s bus driver, slow, kindly, distant and hollow, never angry.",
+  "mia": "American English. A sharp eleven-year-old girl, quick, serious, speaking softly in a library.",
+  "mason": "American English. A loud funny eleven-year-old boy, joking because he is a little nervous.",
+  "kid": "American English. An eleven-year-old boy, scared, breathless, then desperate when he shouts."
+ },
+ "blocks": [
+  {
+   "id": "b01",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "The school bus came at three in the morning. <short pause> I was already on it."
   },
-  "styles": {
-    "narr": "American English. A man in his thirties quietly telling a chilling childhood memory late at night. Low, calm, slow, suspenseful.",
-    "dad": "American English. A warm but very serious father, firm, quiet, a little worried.",
-    "fake": "American English. A six-year-old girl, sweet but strangely flat and slow, a little too calm.",
-    "whisper": "American English. A sleepy, scared six-year-old girl whispering."
+  {
+   "id": "b02",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "I saw him from my bedroom window. Third seat from the front. Red hoodie, messy brown hair. My face, looking straight up at me."
   },
-  "blocks": [
-    {
-      "id": "b01",
-      "speaker": "Speaker 1",
-      "style": "narr",
-      "text": "My little sister waved at me from the front yard. <short pause> She was also asleep upstairs."
-    },
-    {
-      "id": "b02",
-      "speaker": "Speaker 1",
-      "style": "narr",
-      "text": "Miller Hollow, October, nineteen ninety-four. I was eleven. That fall, my dad made one rule."
-    },
-    {
-      "id": "b03",
-      "speaker": "Speaker 2",
-      "style": "dad",
-      "text": "Once the porch light goes off, you don't open that door. Not for anybody. Not even if it sounds like me."
-    },
-    {
-      "id": "b04",
-      "speaker": "Speaker 1",
-      "style": "narr",
-      "text": "A week later, I was walking home from Mason's house, and our porch light blinked twice."
-    },
-    {
-      "id": "b05",
-      "speaker": "Speaker 1",
-      "style": "narr",
-      "text": "At midnight, I woke up. Someone was calling me from downstairs."
-    },
-    {
-      "id": "b06",
-      "speaker": "Speaker 3",
-      "style": "fake",
-      "text": "Ethan? <short pause> It's cold out here. Let me in."
-    },
-    {
-      "id": "b07",
-      "speaker": "Speaker 1",
-      "style": "narr",
-      "text": "It was Lily's voice. So I went down. The porch light was off. And there she was, outside the window, waving."
-    },
-    {
-      "id": "b08",
-      "speaker": "Speaker 3",
-      "style": "whisper",
-      "text": "Ethan? Who are you talking to?"
-    },
-    {
-      "id": "b09",
-      "speaker": "Speaker 1",
-      "style": "narr",
-      "text": "I turned around. Lily was standing on the stairs behind me."
-    },
-    {
-      "id": "b10",
-      "speaker": "Speaker 3",
-      "style": "whisper",
-      "text": "Don't open it. <short pause> She doesn't have a shadow."
-    },
-    {
-      "id": "b11",
-      "speaker": "Speaker 1",
-      "style": "narr",
-      "text": "I looked back at the window. The girl had stopped waving. And behind her, something very tall was standing up."
-    },
-    {
-      "id": "b12",
-      "speaker": "Speaker 1",
-      "style": "narr",
-      "text": "Then the porch light clicked on. The yard was empty. But the glass was fogged up. <short pause> On the inside."
-    },
-    {
-      "id": "b13",
-      "speaker": "Speaker 1",
-      "style": "narr",
-      "text": "Would you have opened that door?"
-    }
-  ]
+  {
+   "id": "b03",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "Miller Hollow, January, nineteen ninety-five. I was eleven. It had snowed all day, so school was canceled for the morning. No bus was coming. Everybody knew that."
+  },
+  {
+   "id": "b04",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "But at three, I heard brakes. A long, tired squeal, right in front of our mailbox."
+  },
+  {
+   "id": "b05",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "The bus was old, with a round nose and one working headlight. The number on the side was nine. Miller Hollow didn't have a Bus Nine."
+  },
+  {
+   "id": "b06",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "The boy in the window pressed his hand to the glass and said two words. I couldn't hear them. To me, it looked like, come on."
+  },
+  {
+   "id": "b07",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "The door folded open. It stayed open for one whole minute. Then it shut, and the bus rolled away without a sound."
+  },
+  {
+   "id": "b08",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "In the morning, there were footprints in the snow. Small ones, my size, going from our front door to the road. <short pause> There were none coming back."
+  },
+  {
+   "id": "b09",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "Grandpa Joe was staying with us that winter. He was at the kitchen table when I told him. He didn't laugh. He set his coffee down so slowly it made no noise at all."
+  },
+  {
+   "id": "b10",
+   "speaker": "Speaker 2",
+   "style": "grandpa",
+   "text": "Did it have a number?"
+  },
+  {
+   "id": "b11",
+   "speaker": "Speaker 6",
+   "style": "kid",
+   "text": "Nine."
+  },
+  {
+   "id": "b12",
+   "speaker": "Speaker 2",
+   "style": "grandpa",
+   "text": "Listen to me, Ethan. In this town, if a bus comes while it's still dark, you let it wait. <short pause> It'll leave. It always has to leave."
+  },
+  {
+   "id": "b13",
+   "speaker": "Speaker 6",
+   "style": "kid",
+   "text": "What if I don't let it wait?"
+  },
+  {
+   "id": "b14",
+   "speaker": "Speaker 2",
+   "style": "grandpa",
+   "text": "Then somebody has to take your seat."
+  },
+  {
+   "id": "b15",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "He wouldn't say anything else. But that afternoon I saw him open the drawer by his bed. He took out one red mitten, a child's mitten, held it for a while, and put it back."
+  },
+  {
+   "id": "b16",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "I told Mason and Mia at the library. Mason thought it was the best thing that had ever happened."
+  },
+  {
+   "id": "b17",
+   "speaker": "Speaker 5",
+   "style": "mason",
+   "text": "A ghost bus. Dude. Does it have a ghost bathroom? Because that's a long ride."
+  },
+  {
+   "id": "b18",
+   "speaker": "Speaker 4",
+   "style": "mia",
+   "text": "Shut up, Mason. Ethan, look at this."
+  },
+  {
+   "id": "b19",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "She had found a newspaper from nineteen forty-five, yellow and soft as cloth. Driver Lost in Blizzard. A man named Walter Hatcher drove Bus Nine. One morning a boy was missing from his stop."
+  },
+  {
+   "id": "b20",
+   "speaker": "Speaker 4",
+   "style": "mia",
+   "text": "Mr. Hatcher took the other kids to school. Then he drove back into the storm to find the boy. <short pause> They never found the bus."
+  },
+  {
+   "id": "b21",
+   "speaker": "Speaker 5",
+   "style": "mason",
+   "text": "Okay. That's a lot less funny."
+  },
+  {
+   "id": "b22",
+   "speaker": "Speaker 4",
+   "style": "mia",
+   "text": "It says the boy turned up safe at home. He'd stayed in bed. It doesn't print his name."
+  },
+  {
+   "id": "b23",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "There was a picture of Mr. Hatcher. Big ears, kind eyes, a flat wool cap. Under it, someone had written in pencil. Still looking."
+  },
+  {
+   "id": "b24",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "That night Mason gave me one of his walkie-talkies. He told me to call if I saw anything. I put it under my pillow and swore I would not get out of bed."
+  },
+  {
+   "id": "b25",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "At three o'clock, the brakes screamed. I pulled the blanket over my head. I counted to sixty. The bus did not leave."
+  },
+  {
+   "id": "b26",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "Then the walkie-talkie clicked."
+  },
+  {
+   "id": "b27",
+   "speaker": "Speaker 3",
+   "style": "driver",
+   "text": "Morning, son. <short pause> You're going to be late."
+  },
+  {
+   "id": "b28",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "I threw it across the room. It hit the wall, and it kept talking."
+  },
+  {
+   "id": "b29",
+   "speaker": "Speaker 3",
+   "style": "driver",
+   "text": "I waited on you a long time. It's cold out there. Come on, now. I've got your seat."
+  },
+  {
+   "id": "b30",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "I ran to the window to see if he was still there. The boy was. Same seat. He was hitting the glass with both hands now, shouting those two words."
+  },
+  {
+   "id": "b31",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "I thought he was trapped. I thought, if it's me in there, somebody has to get him out. So I pulled on my boots."
+  },
+  {
+   "id": "b32",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "The snow squeaked under my feet. I walked down our path and placed each boot in the footprints from the night before. They fit exactly."
+  },
+  {
+   "id": "b33",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "The door was open. The steps were wet. Inside, it smelled like wool and pencil shavings. Mr. Hatcher sat behind the big wheel in his flat cap. He didn't look at me."
+  },
+  {
+   "id": "b34",
+   "speaker": "Speaker 3",
+   "style": "driver",
+   "text": "Up you come. Third seat."
+  },
+  {
+   "id": "b35",
+   "speaker": "Speaker 6",
+   "style": "kid",
+   "text": "I just came to get the other kid."
+  },
+  {
+   "id": "b36",
+   "speaker": "Speaker 3",
+   "style": "driver",
+   "text": "What other kid?"
+  },
+  {
+   "id": "b37",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "I looked down the aisle. Every seat was empty. <short pause> Behind me, the door folded shut."
+  },
+  {
+   "id": "b38",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "On the dashboard lay one red mitten. The same mitten. The other half of the pair."
+  },
+  {
+   "id": "b39",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "I sat in the third seat because my legs stopped working. I looked up at our house. And there was a boy in my bedroom window."
+  },
+  {
+   "id": "b40",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "Red hoodie. Messy brown hair. Staring down at me with his mouth open. It was me, the night before, when all of this began."
+  },
+  {
+   "id": "b41",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "I knew what he was going to do. He was going to watch, and wonder, and come down. So I put my hand on the glass, and I said the only thing that mattered."
+  },
+  {
+   "id": "b42",
+   "speaker": "Speaker 6",
+   "style": "kid",
+   "text": "Don't come."
+  },
+  {
+   "id": "b43",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "Two words. <short pause> Don't come. That was what the boy had been saying the whole time. I had it wrong."
+  },
+  {
+   "id": "b44",
+   "speaker": "Speaker 6",
+   "style": "kid",
+   "text": "Don't come! Don't come down!"
+  },
+  {
+   "id": "b45",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "The boy in the window didn't move. The engine shook. The bus began to roll."
+  },
+  {
+   "id": "b46",
+   "speaker": "Speaker 2",
+   "style": "grandpa",
+   "text": "Walter!"
+  },
+  {
+   "id": "b47",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "Grandpa Joe was in the road, in his pajamas and his old brown cardigan, knee deep in snow. He held the other red mitten above his head."
+  },
+  {
+   "id": "b48",
+   "speaker": "Speaker 2",
+   "style": "grandpa",
+   "text": "Walter Hatcher! Stop this bus!"
+  },
+  {
+   "id": "b49",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "The brakes caught. The door opened. Grandpa climbed up one step at a time, holding the rail, breathing hard."
+  },
+  {
+   "id": "b50",
+   "speaker": "Speaker 2",
+   "style": "grandpa",
+   "text": "I'm the one you lost. I wasn't at the stop. I didn't feel like going to school, so I stayed in bed. <long pause> I heard you honk, Walter. I heard you, and I hid."
+  },
+  {
+   "id": "b51",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "Mr. Hatcher turned around for the first time. He studied that old face for a very long while."
+  },
+  {
+   "id": "b52",
+   "speaker": "Speaker 3",
+   "style": "driver",
+   "text": "Joey?"
+  },
+  {
+   "id": "b53",
+   "speaker": "Speaker 2",
+   "style": "grandpa",
+   "text": "Yes, sir."
+  },
+  {
+   "id": "b54",
+   "speaker": "Speaker 3",
+   "style": "driver",
+   "text": "You're awful late, Joey."
+  },
+  {
+   "id": "b55",
+   "speaker": "Speaker 2",
+   "style": "grandpa",
+   "text": "I know it. I've been sorry for fifty years. You can stop looking now."
+  },
+  {
+   "id": "b56",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "The old man's shoulders dropped, like he'd set down something heavy. He picked up the mitten from the dashboard, and Grandpa gave him the other one. He held them together."
+  },
+  {
+   "id": "b57",
+   "speaker": "Speaker 3",
+   "style": "driver",
+   "text": "Well. <short pause> Then everybody's accounted for."
+  },
+  {
+   "id": "b58",
+   "speaker": "Speaker 2",
+   "style": "grandpa",
+   "text": "Go on home, Ethan. That's my seat."
+  },
+  {
+   "id": "b59",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "I didn't want to. He smiled at me, sat down in the third seat, and pointed at the door until I went."
+  },
+  {
+   "id": "b60",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "I watched the bus go up the road. At the corner, its one headlight blinked, and then there was only snow."
+  },
+  {
+   "id": "b61",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "I ran inside yelling for my dad. We went to Grandpa's room. He was in his bed, under his quilt, fast asleep. His slippers were dry."
+  },
+  {
+   "id": "b62",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "He woke up around noon and asked for pancakes. He never mentioned the bus, and I was too scared to. The drawer by his bed was empty."
+  },
+  {
+   "id": "b63",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "Grandpa died in April, quietly, in his sleep. Mia said that's how old people go. Mason didn't make a single joke, and for Mason, that was a lot."
+  },
+  {
+   "id": "b64",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "The next January, it snowed again. At three in the morning, I heard brakes."
+  },
+  {
+   "id": "b65",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "Bus Nine slowed in front of our mailbox, but it did not stop, and the door did not open. In the third seat sat a boy about my age, wearing two red mittens."
+  },
+  {
+   "id": "b66",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "He looked up, and he waved. He had my grandpa's smile."
+  },
+  {
+   "id": "b67",
+   "speaker": "Speaker 1",
+   "style": "narr",
+   "text": "So tell me. If a bus stopped outside your house at three in the morning, and you saw yourself inside it, would you go down?"
+  }
+ ]
 }
